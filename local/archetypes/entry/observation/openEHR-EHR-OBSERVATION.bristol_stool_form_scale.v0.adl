@@ -1,0 +1,444 @@
+﻿archetype (adl_version=1.4; uid=ef0d4ee2-0acb-4a6b-b7ca-54edabe8c5d3)
+	openEHR-EHR-OBSERVATION.bristol_stool_form_scale.v0
+
+concept
+	[at0000]	-- Bristol Stool From Scale (BSFS)
+language
+	original_language = <[ISO_639-1::en]>
+	translations = <
+		["nb"] = <
+			language = <[ISO_639-1::nb]>
+			author = <
+				["name"] = <"Nasjonal kompetansetjeneste for inkontinens og bekkenbunnsykdom">
+				["organisation"] = <"Nasjonal kompetansetjeneste for inkontinens og bekkenbunnsykdom med tillatelse fra Dr KW Heaton, Reader in Medicine at the University of Bristol. 2000 Norgine Pharmaceuticals Limited">
+			>
+		>
+		["sl"] = <
+			language = <[ISO_639-1::sl]>
+			author = <
+				["name"] = <"?">
+			>
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			author = <
+				["name"] = <"Joost Holslag">
+				["organisation"] = <"Nedap">
+				["email"] = <"joost.holslag@nedap.com">
+			>
+			accreditation = <"MD">
+		>
+	>
+description
+	original_author = <
+		["name"] = <"Ciprian-Virgil Gerstenberger">
+		["organisation"] = <"Helse Nord IKT, Norway">
+		["email"] = <"ciprian-virgil.gerstenberger@hnikt.no">
+		["date"] = <"2026-12-03">
+	>
+	details = <
+		["nb"] = <
+			language = <[ISO_639-1::nb]>
+			purpose = <"Å klassifisere avføringens form, størrelse og konsistens.">
+			use = <"Brukes for å klassifisere avføringens form, størrelse og konsistens.
+
+Norsk oversettelse:
+Nasjonal kompetansetjeneste for inkontinens og bekkenbunnsykdom med tillatelse fra Dr KW Heaton, Reader in Medicine at the University of Bristol. 2000 Norgine Pharmaceuticals Limited
+https://nekib.helsekompetanse.no/wp-content/uploads/2023/02/AI-retningslinjer-2019-pdf.pdf
+[Accessed 2026-12-03]">
+			keywords = <"Bristol, scale, chart, stool, forstoppelse, obstipasjon, konstipasjon, defekasjon, avføring,", ...>
+			misuse = <"">
+			copyright = <"© openEHR Foundation, openEHR Norway">
+		>
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"To record the form of faeces after defaecation according to the Bristol Stool Form Scale.">
+			use = <"Use to record the form of faeces after defaecation according to the Bristol Stool Form Scale.">
+			keywords = <"stool, faeces, Bristol, Meyers, scale, chart, constipation, defecation, stool", ...>
+			misuse = <"">
+			copyright = <"© openEHR Foundation, openEHR Norway">
+		>
+		["sl"] = <
+			language = <[ISO_639-1::sl]>
+			purpose = <"*To record a classification of characteristics of faeces after defaecation, according to the Bristol Stool Scale/Score, sometimes termed the 'Meyers' score.(en)">
+			use = <"*To record a classification of characteristics of faeces according to the Bristol Stool Scale/Score.(en)
+
+Slovenian translation from the Slovenian Ministry of Health (Ministrstvo za zdravje), Priporočila za obvladovanje simptomov v paliativni oskrbi bolnika z rakom (Recommendations for symptom management in palliative care of cancer patients), p. 120, accessed 2026-12-03:
+https://www.gov.si/assets/ministrstva/MZ/DOKUMENTI/staro/RSK/AD5_2_PRIPOROCILA-OBVLADOVANJE-SIMPTOMOV-V-PALIATIVNI-OSKRBI-BOLNIKA-Z-RAKOM-za-RSK.pdf">
+			keywords = <"*stool(en)", "*faeces(en)", "*Bristol(en)", "*Meyers(en)">
+			misuse = <"">
+			copyright = <"© openEHR Foundation, openEHR Norway">
+		>
+		["nl"] = <
+			language = <[ISO_639-1::nl]>
+			purpose = <"Het vastleggen van eigenschappen van faeces na ontlasting volgens de 'Bristol Stool Score' ook wel de 'Meyers' score.">
+			use = <"Het vastleggen van een classificatie van eigenschappen van ontlasting volgens de 'Bristol Stool Score'">
+			keywords = <"ontlasting, faeces,  feces, Bristol, Meyer", ...>
+			misuse = <"">
+			copyright = <"© openEHR Foundation, openEHR Norway">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 3.0 License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/3.0/.">
+		["custodian_organisation"] = <"openEHR Norge">
+		["references"] = <"Lewis, S. J., & Heaton, K. W. (1997). Stool Form Scale as a Useful Guide to Intestinal Transit Time. Scandinavian Journal of Gastroenterology, 32(9), 920–924. https://doi.org/10.3109/00365529709011203">
+		["original_namespace"] = <"org.openehr">
+		["original_publisher"] = <"openEHR Foundation">
+		["custodian_namespace"] = <"no.openehr">
+		["MD5-CAM-1.0.1"] = <"98C7F534BBCB8C21538528C6F5CEA3B4">
+		["build_uid"] = <"3f4feeb6-4347-4d17-b71a-428c9630206b">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {    -- Bristol Stool From Scale (BSFS)
+		data matches {
+			HISTORY[at0001] matches {    -- Event Series
+				events cardinality matches {1..*; unordered} matches {
+					POINT_EVENT[at0002] occurrences matches {0..*} matches {    -- Point-in-time
+						data matches {
+							ITEM_TREE[at0003] matches {    -- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0005] occurrences matches {0..1} matches {    -- Bristol stool scale
+										value matches {
+											1|[local::at0006],
+											2|[local::at0007],
+											3|[local::at0008],
+											4|[local::at0009],
+											5|[local::at0010],
+											6|[local::at0011],
+											7|[local::at0012]
+										}
+									}
+									ELEMENT[at0004] occurrences matches {0..1} matches {    -- Comment
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+								}
+							}
+						}
+						state matches {
+							ITEM_TREE[at0013] matches {    -- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0014] occurrences matches {0..1} matches {    -- Confounding factors
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		protocol matches {
+			ITEM_TREE[at0015] matches {    -- Item tree
+				items cardinality matches {0..*; unordered} matches {
+					allow_archetype CLUSTER[at0016] occurrences matches {0..*} matches {    -- Extension
+						include
+							archetype_id/value matches {/.*/}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"Bristol Stool From Scale (BSFS)">
+					description = <"Classification of faeces characteristics according to the Bristol Stool Form Scale, sometimes termed Bristol Stool Scale, Bristol Stool Chart, or Meyers Score.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Point-in-time">
+					description = <"Default, unspecified point in time event which may be explicitly defined in a template or at run-time.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Comment">
+					description = <"Additional narrative about the stool scale, not captured in other fields.">
+				>
+				["at0005"] = <
+					text = <"Bristol stool scale">
+					description = <"A score to assess the characteristics of faeces after defaecation.">
+				>
+				["at0006"] = <
+					text = <"Separate hard lumps, like nuts">
+					description = <"">
+				>
+				["at0007"] = <
+					text = <"Sausage-shaped but lumpy">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"Like a sausage but with cracks on its surface">
+					description = <"">
+				>
+				["at0009"] = <
+					text = <"Like a sausage or snake, smooth and soft">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"Soft blobs with clear cut edges">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"Fluffy pieces with ragged edges, a mushy stool">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"Watery, no solid pieces">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0014"] = <
+					text = <"Confounding factors">
+					description = <"Record any issues or factors that may impact on the stool scale.">
+				>
+				["at0015"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0016"] = <
+					text = <"Extension">
+					description = <"Additional information required to capture local context or to align with other reference models/formalisms.">
+					comment = <"For example: Local hospital departmental infomation or additional metadata to align with FHIR or CIMI equivalents.">
+				>
+			>
+		>
+		["sl"] = <
+			items = <
+				["at0000"] = <
+					text = <"Bristolska lestvica odvajanja">
+					description = <"*Classification of faeces characteristics according to the Bristol Stool Score(en)">
+				>
+				["at0001"] = <
+					text = <"*Event Series(en)">
+					description = <"*@ internal @(en)">
+				>
+				["at0002"] = <
+					text = <"*Point-in-time(en)">
+					description = <"*Default, unspecified point in time event which may be explicitly defined in a template or at run-time. (en)">
+				>
+				["at0003"] = <
+					text = <"*Tree(en)">
+					description = <"*@ internal @(en)">
+				>
+				["at0004"] = <
+					text = <"*Comment(en)">
+					description = <"*Additional narrative about the stool scale, not captured in other fields. (en)">
+				>
+				["at0005"] = <
+					text = <"Bristolska lestvica odvajanja">
+					description = <"*A score to assess the characteristics of faeces after defaecation.(en)">
+				>
+				["at0006"] = <
+					text = <"Blato je v obliki bobkov, ločenih trdih bunkic, podobnih oreščkom.">
+					description = <"">
+				>
+				["at0007"] = <
+					text = <"Blato je na videz podobno klobasi, ampak je grudasto.">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"Normalno blato se izloči v obliki klobase, vendar z razpokami na površini.">
+					description = <"">
+				>
+				["at0009"] = <
+					text = <"Normalno blato je gladko in mehko, v obliki klobase ali banane.">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"Blato oblikuje mehke kepe z jasnimi robovi.">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"Blato vsebuje puhaste koščke z raztrganimi robovi.">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"Blato je večinoma tekoče, brez trdih kosov.">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"*Tree(en)">
+					description = <"*@ internal @(en)">
+				>
+				["at0014"] = <
+					text = <"*Confounding factors(en)">
+					description = <"*Record any issues or factors that may impact on the stool scale. (en)">
+				>
+				["at0015"] = <
+					text = <"*Item tree(en)">
+					description = <"@ internal @">
+				>
+				["at0016"] = <
+					text = <"*Extension(en)">
+					description = <"*Additional information required to capture local context or to align with other reference models/formalisms.(en)">
+					comment = <"*For example: Local hospital departmental infomation or additional metadata to align with FHIR or CIMI equivalents.(en)">
+				>
+			>
+		>
+		["nl"] = <
+			items = <
+				["at0000"] = <
+					text = <"bristol_stool_form_scale">
+					description = <"Classificatie van faeces eigenschappen volgens de 'Bristol Stool Score'.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Moment in de tijd.">
+					description = <"Standaard, een ongespecificeerd moment in de tijd dat expliciet vastgelegd kan worden in een template terwijl de applicatie loopt.">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Opmerking">
+					description = <"Extra informatie over de ontlasting, die niet binnen andere velden past.">
+				>
+				["at0005"] = <
+					text = <"Bristol stool scale">
+					description = <"Een score voor het beoordelen van karakteristieken van faeces na ontlasting.">
+				>
+				["at0006"] = <
+					text = <"Losse harde keutels, zoals noten (moeilijk uit te scheiden)">
+					description = <"Ontlasting bestaat uit losse harde keutels, zoals noten (moeilijk uit te scheiden)">
+				>
+				["at0007"] = <
+					text = <"Als een worst, maar klonterig">
+					description = <"Ontlasting is als een worst, maar klonterig.">
+				>
+				["at0008"] = <
+					text = <"Als een worst, maar met barstjes aan de buitenkant">
+					description = <"Ontlasting is als een worst, maar met barstjes aan de buitenkant.">
+				>
+				["at0009"] = <
+					text = <"Als een worst of slang, glad en zacht">
+					description = <"Ontlasting is als een worst of slang, glad en zacht.">
+				>
+				["at0010"] = <
+					text = <"Zachte keutels met duidelijke randen (makkelijk uit te scheiden)">
+					description = <"Ontlasting bestaat uit zachte keutels met duidelijke randen (makkelijk uit te scheiden).">
+				>
+				["at0011"] = <
+					text = <"Zachte stukjes met gehavende randen, een papperige uitscheiding">
+					description = <"Ontlasting bestaat uit zachte stukjes met gehavende randen, een papperige uitscheiding.">
+				>
+				["at0012"] = <
+					text = <"Waterig, geen vaste stukjes, helemaal vloeibaar">
+					description = <"Ontlasting is waterig, geen vaste stukjes, helemaal vloeibaar.">
+				>
+				["at0013"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0014"] = <
+					text = <"Beïnvloedende factoren">
+					description = <"Leg factoren vast die van invloed zijn op de 'Bristol Stool Score'.">
+				>
+				["at0015"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0016"] = <
+					text = <"Uitbreiding">
+					description = <"Extra informatie benodigd om de lokale context vast te leggen of te verbinden met andere bronnen.">
+					comment = <"Bijvoorbeeld: metadata over de lokale ziekenhuis afdeling om te verbinden met FHIR of CIMI systemen.">
+				>
+			>
+		>
+		["nb"] = <
+			items = <
+				["at0000"] = <
+					text = <"Bristol Stool From Scale (BSFS)">
+					description = <"Skjema for å klassifisere avføringens form, størrelse og konsistens.">
+				>
+				["at0001"] = <
+					text = <"Event Series">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Tidspunkt">
+					description = <"*Default, unspecified point in time event which may be explicitly defined in a template or at run-time. (en)">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Kommentar">
+					description = <"*Additional narrative about the stool scale, not captured in other fields. (en)">
+				>
+				["at0005"] = <
+					text = <"Bristol Stool From Scale">
+					description = <"*A score to assess the characteristics of faeces after defaecation. (en)">
+				>
+				["at0006"] = <
+					text = <"Separate, harde klumper som ligner nøtter">
+					description = <"">
+				>
+				["at0007"] = <
+					text = <"Pølseformet med klumper">
+					description = <"">
+				>
+				["at0008"] = <
+					text = <"Ligner en pølse med sprekker/revner på utsiden">
+					description = <"">
+				>
+				["at0009"] = <
+					text = <"Ligner en pølse eller slange, smidig og myk">
+					description = <"">
+				>
+				["at0010"] = <
+					text = <"Myke klumper med skarpe kanter (lette å få ut)">
+					description = <"">
+				>
+				["at0011"] = <
+					text = <"Bløte, grøtaktige klumper/småbiter med ujevne kanter">
+					description = <"">
+				>
+				["at0012"] = <
+					text = <"Vannaktig uten klumper, kun væske">
+					description = <"">
+				>
+				["at0013"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0014"] = <
+					text = <"Konfunderende faktorer">
+					description = <"*Record any issues or factors that may impact on the stool scale. (en)">
+				>
+				["at0015"] = <
+					text = <"Item tree">
+					description = <"@ internal @">
+				>
+				["at0016"] = <
+					text = <"Utvidelse">
+					description = <"*Additional information required to capture local context or to align with other reference models/formalisms. (en)">
+					comment = <"*For example: Local hospital departmental infomation or additional metadata to align with FHIR or CIMI equivalents. (en)">
+				>
+			>
+		>
+	>
