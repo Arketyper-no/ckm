@@ -2,7 +2,7 @@
 	openEHR-EHR-OBSERVATION.bristol_stool_form_scale.v0
 
 concept
-	[at0000]	-- Bristol Stool From Scale (BSFS)
+	[at0000]	-- Bristol Stool Form Scale (BSFS)
 language
 	original_language = <[ISO_639-1::en]>
 	translations = <
@@ -39,8 +39,8 @@ description
 	details = <
 		["nb"] = <
 			language = <[ISO_639-1::nb]>
-			purpose = <"Å klassifisere avføringens form, størrelse og konsistens.">
-			use = <"Brukes for å klassifisere avføringens form, størrelse og konsistens.
+			purpose = <"Å registrere avføringens form og konsistens i henhold til Bristol-skalaen.">
+			use = <"Brukes for å registrere avføringens form og konsistens i henhold til Bristol-skalaen.
 
 Norsk oversettelse:
 Nasjonal kompetansetjeneste for inkontinens og bekkenbunnsykdom med tillatelse fra Dr KW Heaton, Reader in Medicine at the University of Bristol. 2000 Norgine Pharmaceuticals Limited
@@ -48,15 +48,15 @@ https://nekib.helsekompetanse.no/wp-content/uploads/2023/02/AI-retningslinjer-20
 [Accessed 2026-12-03]">
 			keywords = <"Bristol, scale, chart, stool, forstoppelse, obstipasjon, konstipasjon, defekasjon, avføring,", ...>
 			misuse = <"">
-			copyright = <"© openEHR Foundation, openEHR Norway">
+			copyright = <"© openEHR Foundation">
 		>
 		["en"] = <
 			language = <[ISO_639-1::en]>
-			purpose = <"To record the form of faeces after defaecation according to the Bristol Stool Form Scale.">
-			use = <"Use to record the form of faeces after defaecation according to the Bristol Stool Form Scale.">
+			purpose = <"To record the form and consistency of faeces according to the Bristol Stool Form Scale.">
+			use = <"Used to record the form and consistency of faeces according to the Bristol Stool Form Scale.">
 			keywords = <"stool, faeces, Bristol, Meyers, scale, chart, constipation, defecation, stool", ...>
 			misuse = <"">
-			copyright = <"© openEHR Foundation, openEHR Norway">
+			copyright = <"© openEHR Foundation">
 		>
 		["sl"] = <
 			language = <[ISO_639-1::sl]>
@@ -67,7 +67,7 @@ Slovenian translation from the Slovenian Ministry of Health (Ministrstvo za zdra
 https://www.gov.si/assets/ministrstva/MZ/DOKUMENTI/staro/RSK/AD5_2_PRIPOROCILA-OBVLADOVANJE-SIMPTOMOV-V-PALIATIVNI-OSKRBI-BOLNIKA-Z-RAKOM-za-RSK.pdf">
 			keywords = <"*stool(en)", "*faeces(en)", "*Bristol(en)", "*Meyers(en)">
 			misuse = <"">
-			copyright = <"© openEHR Foundation, openEHR Norway">
+			copyright = <"© openEHR Foundation">
 		>
 		["nl"] = <
 			language = <[ISO_639-1::nl]>
@@ -75,25 +75,24 @@ https://www.gov.si/assets/ministrstva/MZ/DOKUMENTI/staro/RSK/AD5_2_PRIPOROCILA-O
 			use = <"Het vastleggen van een classificatie van eigenschappen van ontlasting volgens de 'Bristol Stool Score'">
 			keywords = <"ontlasting, faeces,  feces, Bristol, Meyer", ...>
 			misuse = <"">
-			copyright = <"© openEHR Foundation, openEHR Norway">
 		>
 	>
 	lifecycle_state = <"in_development">
 	other_contributors = <>
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 3.0 License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/3.0/.">
-		["custodian_organisation"] = <"openEHR Norge">
+		["custodian_organisation"] = <"openEHR Foundation">
 		["references"] = <"Lewis, S. J., & Heaton, K. W. (1997). Stool Form Scale as a Useful Guide to Intestinal Transit Time. Scandinavian Journal of Gastroenterology, 32(9), 920–924. https://doi.org/10.3109/00365529709011203">
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
-		["custodian_namespace"] = <"no.openehr">
-		["MD5-CAM-1.0.1"] = <"98C7F534BBCB8C21538528C6F5CEA3B4">
-		["build_uid"] = <"3f4feeb6-4347-4d17-b71a-428c9630206b">
+		["custodian_namespace"] = <"org.openehr">
+		["MD5-CAM-1.0.1"] = <"C24C8C4EE745D2AFA0CB48DD3D0737E0">
+		["build_uid"] = <"0c172043-83c2-473b-8c6b-1521637d0009">
 		["revision"] = <"0.0.1-alpha">
 	>
 
 definition
-	OBSERVATION[at0000] matches {    -- Bristol Stool From Scale (BSFS)
+	OBSERVATION[at0000] matches {    -- Bristol Stool Form Scale (BSFS)
 		data matches {
 			HISTORY[at0001] matches {    -- Event Series
 				events cardinality matches {1..*; unordered} matches {
@@ -152,7 +151,7 @@ ontology
 		["en"] = <
 			items = <
 				["at0000"] = <
-					text = <"Bristol Stool From Scale (BSFS)">
+					text = <"Bristol Stool Form Scale (BSFS)">
 					description = <"Classification of faeces characteristics according to the Bristol Stool Form Scale, sometimes termed Bristol Stool Scale, Bristol Stool Chart, or Meyers Score.">
 				>
 				["at0001"] = <
@@ -173,34 +172,34 @@ ontology
 				>
 				["at0005"] = <
 					text = <"Bristol stool scale">
-					description = <"A score to assess the characteristics of faeces after defaecation.">
+					description = <"A scale used to assess the form and consistency of faeces.">
 				>
 				["at0006"] = <
-					text = <"Separate hard lumps, like nuts">
+					text = <"Type 1: Separate hard lumps, like nuts">
 					description = <"">
 				>
 				["at0007"] = <
-					text = <"Sausage-shaped but lumpy">
+					text = <"Type 2: Sausage-shaped but lumpy">
 					description = <"">
 				>
 				["at0008"] = <
-					text = <"Like a sausage but with cracks on its surface">
+					text = <"Type 3: Like a sausage but with cracks on its surface">
 					description = <"">
 				>
 				["at0009"] = <
-					text = <"Like a sausage or snake, smooth and soft">
+					text = <"Type 4: Like a sausage or snake, smooth and soft">
 					description = <"">
 				>
 				["at0010"] = <
-					text = <"Soft blobs with clear cut edges">
+					text = <"Type 5: Soft blobs with clear cut edges">
 					description = <"">
 				>
 				["at0011"] = <
-					text = <"Fluffy pieces with ragged edges, a mushy stool">
+					text = <"Type 6: Fluffy pieces with ragged edges, a mushy stool">
 					description = <"">
 				>
 				["at0012"] = <
-					text = <"Watery, no solid pieces">
+					text = <"Type 7: Watery, no solid pieces">
 					description = <"">
 				>
 				["at0013"] = <
@@ -371,8 +370,8 @@ ontology
 		["nb"] = <
 			items = <
 				["at0000"] = <
-					text = <"Bristol Stool From Scale (BSFS)">
-					description = <"Skjema for å klassifisere avføringens form, størrelse og konsistens.">
+					text = <"Bristol Stool Form Scale (BSFS)">
+					description = <"En skala som brukes til å vurdere avføringens form og konsistens.">
 				>
 				["at0001"] = <
 					text = <"Event Series">
@@ -380,7 +379,7 @@ ontology
 				>
 				["at0002"] = <
 					text = <"Tidspunkt">
-					description = <"*Default, unspecified point in time event which may be explicitly defined in a template or at run-time. (en)">
+					description = <"Standard, uspesifisert tidspunkthendelse som kan defineres mer eksplisitt i en template eller i en applikasjon.">
 				>
 				["at0003"] = <
 					text = <"Tree">
@@ -388,38 +387,38 @@ ontology
 				>
 				["at0004"] = <
 					text = <"Kommentar">
-					description = <"*Additional narrative about the stool scale, not captured in other fields. (en)">
+					description = <"Ytterligere fritekst om avføringsskalaen som ikke omfattes av andre felt.">
 				>
 				["at0005"] = <
-					text = <"Bristol Stool From Scale">
-					description = <"*A score to assess the characteristics of faeces after defaecation. (en)">
+					text = <"Bristol Stool Form Scale">
+					description = <"En skala som brukes til å vurdere avføringens form og konsistens.">
 				>
 				["at0006"] = <
-					text = <"Separate, harde klumper som ligner nøtter">
+					text = <"Type 1: Separate, harde klumper som ligner nøtter">
 					description = <"">
 				>
 				["at0007"] = <
-					text = <"Pølseformet med klumper">
+					text = <"Type 2: Pølseformet med klumper">
 					description = <"">
 				>
 				["at0008"] = <
-					text = <"Ligner en pølse med sprekker/revner på utsiden">
+					text = <"Type 3: Ligner en pølse med sprekker/revner på utsiden">
 					description = <"">
 				>
 				["at0009"] = <
-					text = <"Ligner en pølse eller slange, smidig og myk">
+					text = <"Type 4: Ligner en pølse eller slange, smidig og myk">
 					description = <"">
 				>
 				["at0010"] = <
-					text = <"Myke klumper med skarpe kanter (lette å få ut)">
+					text = <"Type 5: Myke klumper med skarpe kanter (lette å få ut)">
 					description = <"">
 				>
 				["at0011"] = <
-					text = <"Bløte, grøtaktige klumper/småbiter med ujevne kanter">
+					text = <"Type 6: Bløte, grøtaktige klumper/småbiter med ujevne kanter">
 					description = <"">
 				>
 				["at0012"] = <
-					text = <"Vannaktig uten klumper, kun væske">
+					text = <"Type 7: Vannaktig uten klumper, kun væske">
 					description = <"">
 				>
 				["at0013"] = <
@@ -428,7 +427,7 @@ ontology
 				>
 				["at0014"] = <
 					text = <"Konfunderende faktorer">
-					description = <"*Record any issues or factors that may impact on the stool scale. (en)">
+					description = <"Registrer eventuelle forhold eller faktorer som kan påvirke vurderingen etter Bristol-skalaen.">
 				>
 				["at0015"] = <
 					text = <"Item tree">
@@ -436,7 +435,7 @@ ontology
 				>
 				["at0016"] = <
 					text = <"Utvidelse">
-					description = <"*Additional information required to capture local context or to align with other reference models/formalisms. (en)">
+					description = <"Ytterligere informasjon som er nødvendig for å ivareta lokal kontekst eller sikre samsvar med andre referansemodeller eller formalismer.">
 					comment = <"*For example: Local hospital departmental infomation or additional metadata to align with FHIR or CIMI equivalents. (en)">
 				>
 			>
