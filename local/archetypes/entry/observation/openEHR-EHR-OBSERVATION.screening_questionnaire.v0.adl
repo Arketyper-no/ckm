@@ -33,11 +33,11 @@ Vanlige bruksområder inkluderer, men er ikke begrenset til:
 --- Trenger du hotell? Ja, Nei, Ukjent, Usikker.
 --- Trenger pasienten ledsager? Ja, Nei, Ukjent, Usikker.
 
-Hvert spørsmål registreres som én instans av CLUSTER.screening_question, sammen med svaret som ble gitt. I et templat vil dataelementet \"Svar\" i CLUSTER.screening_question vanligvis døpes om til spørsmålet slik det ble stilt til individet, og den fullstendige spørsmålsteksten kan i tillegg registreres i dataelementet \"Spørsmål\". Dataelementene \"Kategori\" og \"Relatert kode\" angir den maskinlesbare betydningen av spørsmålet. Oppfølgingsspørsmål som bare stilles, eller bare gir mening, ved et bestemt svar på det overordnede spørsmålet, registreres som nøstede instanser av CLUSTER.screening_question i SLOTet \"Underspørsmål\" i det overordnede spørsmålet.
+Hvert spørsmål registreres som én instans av CLUSTER.screening_question, sammen med svaret som ble gitt. I et templat vil dataelementet \"Svar\" i CLUSTER.screening_question vanligvis døpes om til spørsmålet slik det ble stilt til individet, og den fullstendige spørsmålsteksten kan i tillegg registreres i dataelementet \"Spørsmål\". Dataelementene \"Kategori\" og \"Kode for spørsmålets tema\" kan brukes til å angi spørsmålets semantiske kontekst, fortrinnsvis med kodede verdier. Oppfølgingsspørsmål som bare stilles, eller bare gir mening, ved et bestemt svar på det overordnede spørsmålet, registreres som nøstede instanser av CLUSTER.screening_question i SLOTet \"Underspørsmål\" i det overordnede spørsmålet.
 
-Bruk dataelementet \"Kartleggingsformål\" for å registrere konteksten eller årsaken for kartleggingen. Dataelementet gir kontekst dersom man senere ønsker å gjøre spørringer på dataene, og er normalt ikke synlig for individet som kartlegges.
+Bruk dataelementet \"Kartleggingsformål\" for å registrere konteksten for eller årsaken til kartleggingen. Dataelementet gir kontekst dersom man senere ønsker å gjøre spørringer på dataene, og er normalt ikke synlig for individet som kartlegges.
 
-Semantikken til denne arketypen er med vilje løst definert, og spørringer etter data i denne arketypen vil normalt bare være hensiktsmessig eller sikkert i konteksten av det spesifikke templatet. I motsetning til de domenespesifikke kartleggingsarketypene har denne arketypen ingen fast klinisk semantikk eller bundne verdisett, og den er verken en generisk overordnet arketype for, eller en erstatning for, disse arketypene.
+Semantikken til denne arketypen er med vilje løst definert, og spørringer etter data i denne arketypen vil normalt bare være hensiktsmessig eller sikkert i konteksten av det spesifikke templatet. I motsetning til de domenespesifikke kartleggingsarketypene definerer denne arketypen ikke domenespesifikk klinisk semantikk eller domenespesifikke verdisett for svar, og den er verken en generisk overordnet arketype for, eller en erstatning for, disse arketypene.
 
 Bruk separate EVENT-er for å angi om spørsmålene gjelder et tidspunkt eller et tidsintervall. For eksempel: \"Trenger du hotell?\" som en tidspunkthendelse og \"Har du byttet fastlege i løpet av det siste året?\" som en intervallhendelse.
 
@@ -52,21 +52,19 @@ Brukes ikke for å registrere kliniske funn som har egne arketyper, for eksempel
 		>
 		["en"] = <
 			language = <[ISO_639-1::en]>
-			purpose = <"To create a framework for recording answers to pre-defined screening questions used for general screening where the questions and screening purpose are defined at the template level.
-
-">
+			purpose = <"To create a framework for recording answers to pre-defined screening questions used for general screening where the questions and screening purpose are defined at the template level.">
 			use = <"Use to create a framework for recording answers to pre-defined screening questions used for general screening where the questions and screening purpose are defined at the template level.
 
 Common use cases include, but are not limited to:
 - Locally defined checklists or questionnaires where no domain-specific screening questionnaire archetype is available, for example:
---- Do you need a hotel? Yes, No, Unknown, Unsure.
---- Does the patient need an escort? Yes, No, Unknown, Unsure.
+--- Do you need a hotel? Yes, No, Unknown, Uncertain.
+--- Does the patient need an escort? Yes, No, Unknown, Uncertain.
 
-Each question is recorded as one instance of CLUSTER.screening_question, together with the answer given. In a template, the 'Answer' data element in CLUSTER.screening_question would usually be renamed to the question as put to the individual, and the full question text may also be recorded in the 'Question' data element. The 'Category' and 'Related code' data elements carry the machine-readable meaning of the question. Follow-up questions that are only asked, or only meaningful, given a particular answer to the parent question are recorded as nested instances of CLUSTER.screening_question within the 'Sub-question' SLOT of the parent question.
+Each question is recorded as one instance of CLUSTER.screening_question, together with the answer given. In a template, the 'Response' data element in CLUSTER.screening_question would usually be renamed to the question as put to the individual, and the full question text may also be recorded in the 'Question' data element. The 'Category' and 'Question subject code' data elements can be used to provide the semantic context of the question, preferably using coded values. Follow-up questions that are only asked, or only meaningful, given a particular answer to the parent question are recorded as nested instances of CLUSTER.screening_question within the 'Sub-question' SLOT of the parent question.
 
 Use the 'Screening purpose' data element to record the context or reason for the screening. This data element provides context when the data are queried at a later date, and is not normally shown to the individual being screened.
 
-The semantics of this archetype are intentionally loose, and querying this archetype would normally only be useful or safe within the context of each specific template. Unlike the domain-specific screening questionnaire archetypes, this archetype has no fixed clinical semantics or bound value sets, and it is neither a generic parent of, nor a substitute for, those archetypes.
+The semantics of this archetype are intentionally loose, and querying this archetype would normally only be useful or safe within the context of each specific template. Unlike the domain-specific screening questionnaire archetypes, this archetype does not define domain-specific clinical semantics or response value sets, and it is neither a generic parent of, nor a substitute for, those archetypes.
 
 Use separate EVENTs to specify whether the questions relate to a point in time or an interval of time. For example: 'Do you need a hotel?' as a point-in-time EVENT and 'Have you changed your general practitioner during the past year?' as an interval EVENT.
 
@@ -89,8 +87,8 @@ Not to be used as a general-purpose container for clinical findings which have t
 		["original_namespace"] = <"no.openehr">
 		["original_publisher"] = <"openEHR Norge">
 		["custodian_namespace"] = <"no.openehr">
-		["MD5-CAM-1.0.1"] = <"614EF46059B78BE0AAE621B718D743DC">
-		["build_uid"] = <"7d868d20-9884-430c-8bb2-3a6da9810073">
+		["MD5-CAM-1.0.1"] = <"0468FDA3EBE8DDEFC34524F898967427">
+		["build_uid"] = <"21709d1f-5f25-4fbc-9a50-24d599ac8d30">
 		["revision"] = <"0.0.1-alpha">
 	>
 
@@ -212,8 +210,8 @@ ontology
 				>
 				["at0004"] = <
 					text = <"Kartleggingsformål">
-					description = <"Konteksten eller årsaken for kartleggingen.">
-					comment = <"Dette dataelementet er ment for å sette en kontekst for spørsmålene om man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for en bruker av skjemaet, men kun tilgjengelig i de lagrede dataene. For eksempel: \"Kartlegging før innleggelse\" eller navnet på det faktiske spørreskjemaet.">
+					description = <"Konteksten for eller årsaken til kartleggingen.">
+					comment = <"Dette dataelementet er ment for å sette en kontekst for spørsmålene om man senere ønsker å gjøre spørringer på dataene. Det er ikke forventet at dette dataelementet skal være synlig for individet som kartlegges, men kun tilgjengelig i de lagrede dataene. For eksempel: \"Kartlegging før innleggelse\" eller navnet på det faktiske spørreskjemaet.">
 				>
 				["at0005"] = <
 					text = <"Beskrivelse">
