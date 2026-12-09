@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="openEHR/v1/Template">
+    <id>311dbe69-9c1e-4030-93b9-3540cf943f9e</id>
+    <name>no.openehr__openEHR-EHR-SECTION.sjk_bildediagnostikk.v1.0.0</name>
+    <description>
+        <original_author>
+            <item>
+                <key>name</key>
+                <value>John Tore Valand</value>
+            </item>
+            <item>
+                <key>organisation</key>
+                <value>Helse Vest IKT AS</value>
+            </item>
+            <item>
+                <key>email</key>
+                <value>john.tore.valand@helse-vest-ikt.no</value>
+            </item>
+            <item>
+                <key>date</key>
+                <value>2026-12-09</value>
+            </item>
+        </original_author>
+        <lifecycle_state>in_development</lifecycle_state>
+        <details>
+            <purpose>Danner en basis struktur for å kartlegge om det er gjort bildediagnostikk av pasienten. Registreringene vil danne et sammendrag av bildediagnostiske undersøkelser og gir med det en oversikt for den enkelte pasient.</purpose>
+            <use>I templatet foreligger SECTION.imaging_exam_oncology_no.v0. I templat som er i bruk i Strukturert journal for kreft er dette templatet v1.</use>
+        </details>
+        <other_details>
+            <item>
+                <key>licence</key>
+                <value/>
+            </item>
+            <item>
+                <key>custodian_organisation</key>
+                <value/>
+            </item>
+            <item>
+                <key>original_namespace</key>
+                <value/>
+            </item>
+            <item>
+                <key>original_publisher</key>
+                <value/>
+            </item>
+            <item>
+                <key>custodian_namespace</key>
+                <value/>
+            </item>
+            <item>
+                <key>sem_ver</key>
+                <value>0.1.0</value>
+            </item>
+            <item>
+                <key>build_uid</key>
+                <value>4eb0007a-bbd7-4fe4-b8d2-51a22c4b9f72</value>
+            </item>
+            <item>
+                <key>MD5-CAM-1.0.1</key>
+                <value>49737b02fc85234bc012cd0e81bebcf7</value>
+            </item>
+            <item>
+                <key>PARENT:MD5-CAM-1.0.1</key>
+                <value>6723A6176E82188D88F15DF245E8964C</value>
+            </item>
+            <item>
+                <key>original_language</key>
+                <value>ISO_639-1::nb</value>
+            </item>
+        </other_details>
+    </description>
+    <definition archetype_id="openEHR-EHR-SECTION.imaging_exam_oncology_no.v0" concept_name="Bildediagnostikk" name="no.openehr__openEHR-EHR-SECTION.sjk_bildediagnostikk.v1.0.1" xsi:type="tem:SECTION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Item archetype_id="openEHR-EHR-OBSERVATION.investigation_screening.v1" concept_name="Kartleggingsspørsmål om diagnostiske undersøkelser" max="1" name="Kartlegging bildediagnostikk" path="/items" xsi:type="tem:OBSERVATION">
+            <Rule max="1" path="/data[at0022]/events[at0023]">
+                <eventConstraint>
+                    <allowedType>PointInTime</allowedType>
+                </eventConstraint>
+            </Rule>
+            <Rule path="/data[at0022]/events[at0023]/data[at0001]/items[at0040]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>no.onk.kartlegging::02::Bildediagnostikk</includedValues>
+                </constraint>
+            </Rule>
+            <Rule max="1" name="Er bildediagnostiske undersøkelser gjennomført?" path="/data[at0022]/events[at0023]/data[at0001]/items[at0027]">
+                <constraint xsi:type="tem:textConstraint">
+                    <excludedValues>local::at0045</excludedValues>
+                </constraint>
+            </Rule>
+            <Rule name="Overordnet beskrivelse bildediagnostiske undersøkelse" path="/data[at0022]/events[at0023]/data[at0001]/items[at0043]"/>
+            <Rule path="/data[at0022]/events[at0023]/data[at0001]/items[at0026]/items[at0021]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>DICOM_modality::RG::Røntgen</includedValues>
+                    <includedValues>DICOM_modality::MG::Mammografi</includedValues>
+                    <includedValues>DICOM_modality::US::Ultralyd</includedValues>
+                    <includedValues>DICOM_modality::CT::CT</includedValues>
+                    <includedValues>DICOM_modality::MR::MR</includedValues>
+                    <includedValues>DICOM_modality::NM::Nukleærmedisin</includedValues>
+                    <includedValues>DICOM_modality::PT::PET</includedValues>
+                    <includedValues>DICOM_modality::PTCT::PET-CT</includedValues>
+                    <includedValues>DICOM_modality::PTMR::PET-MR</includedValues>
+                    <includedValues>DICOM_modality::OT::Annen modalitet</includedValues>
+                </constraint>
+            </Rule>
+            <Rule path="/data[at0022]/events[at0023]/data[at0001]/items[at0026]/items[at0024]">
+                <constraint xsi:type="tem:textConstraint">
+                    <excludedValues>local::at0046</excludedValues>
+                </constraint>
+            </Rule>
+            <Rule path="/data[at0022]/events[at0023]/data[at0001]/items[at0026]/items[at0003]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Date_Time</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="1" path="/data[at0022]/events[at0023]/data[at0001]/items[at0026]/items[at0002]"/>
+            <Rule max="0" path="/data[at0022]/events[at0023]/data[at0001]/items[at0026]/items[at0025]"/>
+            <Items archetype_id="openEHR-EHR-CLUSTER.imaging_exam.v1" path="/data[at0022]/events[at0023]/data[at0001]/items[at0026]/items[at0041]" xsi:type="tem:CLUSTER">
+                <Rule path="/items[at0001]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::69536005::Caput (hode)</includedValues>
+                        <includedValues>SNOMED-CT::421060004::Columna vertebralis (ryggrad)</includedValues>
+                        <includedValues>SNOMED-CT::51185008::Thorax (brystkasse)</includedValues>
+                        <includedValues>SNOMED-CT::76752008::Mamma (bryst)</includedValues>
+                        <includedValues>SNOMED-CT::91470000::Aksille</includedValues>
+                        <includedValues>SNOMED-CT::39607008::Lunge</includedValues>
+                        <includedValues>SNOMED-CT::818983003::Abdomen</includedValues>
+                        <includedValues>SNOMED-CT::10200004::Lever</includedValues>
+                        <includedValues>SNOMED-CT::3120008::Pleura</includedValues>
+                        <includedValues>SNOMED-CT::12921003::Pelvis (bekken)</includedValues>
+                        <includedValues>SNOMED-CT::113192009::Skjelett</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0002]"/>
+                <Rule max="0" path="/items[at0004]"/>
+                <Rule max="0" path="/items[at0006]"/>
+                <Rule max="0" path="/items[at0007]"/>
+            </Items>
+        </Item>
+    </definition>
+    <integrity_checks archetype_id="openEHR-EHR-SECTION.imaging_exam_oncology_no.v0" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">6723A6176E82188D88F15DF245E8964C</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-OBSERVATION.investigation_screening.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">4303915A919C8B6D98E44B6105250000</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.imaging_exam.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">88777A53D56D0B35BBCB1EAEFC78FF5F</digest>
+    </integrity_checks>
+</template>
