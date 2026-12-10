@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="openEHR/v1/Template">
+    <id>dca2d2ea-c0bf-49da-9364-25bf16df9724</id>
+    <name>ctcae_problem_10</name>
+    <description>
+        <original_author>
+            <item>
+                <key>date</key>
+                <value>2023-04-22</value>
+            </item>
+            <item>
+                <key>name</key>
+                <value>Bjørn Næss</value>
+            </item>
+            <item>
+                <key>organisation</key>
+                <value>Felles kreftjournal</value>
+            </item>
+            <item>
+                <key>email</key>
+                <value>bna@dips.no</value>
+            </item>
+        </original_author>
+        <other_contributors>
+            <item>Liv Laugen, OUS</item>
+        </other_contributors>
+        <lifecycle_state>in_development</lifecycle_state>
+        <details>
+            <purpose>For å registrere bivirkninger i form av Common Terminology Criteria for Adverse Events (CTCAE) samt subjektiv hørselstap i forbindelse med prosjektet Strukturert Kreftjournal.</purpose>
+            <keywords>
+                <item>bivirkninger, CTCAE, hearing impairment, problemer</item>
+            </keywords>
+            <use>Brukes for å registrere bivirkninger i form av Common Terminology Criteria for Adverse Events (CTCAE), samt subjektiv hørselstap i forbindelse med prosjektet Strukturert Kreftjournal. 
+
+Småtemplatet kan benyttes utenfor Strukturert kreftjournal hvor det lagres data om bivirkninger vha. CTCAE.
+
+MERK: Subjektivt hørseltap er ikke dekket av CTCAE kodene og er derfor modellert inn som egen struktur.</use>
+        </details>
+        <other_details>
+            <item>
+                <key>licence</key>
+                <value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value>
+            </item>
+            <item>
+                <key>custodian_organisation</key>
+                <value>openEHR Foundation</value>
+            </item>
+            <item>
+                <key>original_namespace</key>
+                <value>org.openehr</value>
+            </item>
+            <item>
+                <key>original_publisher</key>
+                <value>openEHR Foundation</value>
+            </item>
+            <item>
+                <key>custodian_namespace</key>
+                <value>org.openehr</value>
+            </item>
+            <item>
+                <key>MD5-CAM-1.0.1</key>
+                <value>7c693cda2f93375982cb0e2557f228cf</value>
+            </item>
+            <item>
+                <key>PARENT:MD5-CAM-1.0.1</key>
+                <value>808AFCC062571B42A5906F63A364C731</value>
+            </item>
+            <item>
+                <key>sem_ver</key>
+                <value>1.0.0</value>
+            </item>
+            <item>
+                <key>build_uid</key>
+                <value>6e449e38-56ec-4143-9e04-ed57fe0831d0</value>
+            </item>
+            <item>
+                <key>original_language</key>
+                <value>ISO_639-1::nb</value>
+            </item>
+        </other_details>
+    </description>
+    <definition archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" xsi:type="tem:EVALUATION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Rule path="/data[at0001]/items[at0002]">
+            <constraint xsi:type="tem:textConstraint">
+                <includedValues>SNOMED-CT::116224001::Complication of procedure</includedValues>
+            </constraint>
+        </Rule>
+        <Rule max="1" path="/data[at0001]/items[at0079]">
+            <constraint xsi:type="tem:textConstraint">
+                <includedValues>no.onk.kart.tidligere_komplikasjoner_kreftbehandling::1::Baseline</includedValues>
+                <includedValues>no.onk.kart.tidligere_komplikasjoner_kreftbehandling::2::Under behandling</includedValues>
+            </constraint>
+        </Rule>
+        <Rule name="Overordnet beskrivelse av bivirkning/komplikasjon" path="/data[at0001]/items[at0009]"/>
+        <Rule max="0" path="/data[at0001]/items[at0012]"/>
+        <Rule max="0" path="/data[at0001]/items[at0078]"/>
+        <Rule max="0" path="/data[at0001]/items[at0077]"/>
+        <Rule max="0" path="/data[at0001]/items[at0003]"/>
+        <Rule path="/data[at0001]/items[at0005]">
+            <constraint xsi:type="tem:multipleConstraint">
+                <includedTypes>Coded_text</includedTypes>
+            </constraint>
+        </Rule>
+        <Rule max="0" path="/data[at0001]/items[at0072]"/>
+        <Rule max="0" path="/data[at0001]/items[at0030]"/>
+        <Rule max="0" path="/data[at0001]/items[at0073]">
+            <constraint xsi:type="tem:multipleConstraint">
+                <includedTypes>Coded_text</includedTypes>
+                <includedTypes>Text</includedTypes>
+            </constraint>
+        </Rule>
+        <Rule max="0" path="/data[at0001]/items[at0069]"/>
+        <Items archetype_id="openEHR-EHR-CLUSTER.ctcae.v1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+            <Rule path="/items[at0001]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>MEDRA::1001::Blood and lymphatic system disorders</includedValues>
+                </constraint>
+            </Rule>
+            <Rule path="/items[at0002]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>MEDRA::X::X</includedValues>
+                </constraint>
+            </Rule>
+            <Rule path="/items[at0020]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>CTCAETERM::A::A</includedValues>
+                </constraint>
+            </Rule>
+            <Rule default="CTCAE_5.0" path="/items[at0009]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>CTCAE_5.0</includedValues>
+                </constraint>
+            </Rule>
+        </Items>
+        <Items archetype_id="openEHR-EHR-CLUSTER.symptom_sign.v2" concept_name="Symptom/Sykdomstegn" max="1" name="Subjektiv hørselstap" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+            <Rule path="/items[at0001]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>SNOMED-CT::15188001::hørselstap</includedValues>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0151]"/>
+            <Rule max="0" path="/items[at0002]"/>
+            <Rule max="0" path="/items[at0175]"/>
+            <Rule max="0" path="/items[at0186]"/>
+            <Rule max="0" path="/items[at0152]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Date_Time</includedTypes>
+                    <includedTypes>Interval</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0164]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Text</includedTypes>
+                    <includedTypes>Duration</includedTypes>
+                    <includedTypes>Interval</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0200]"/>
+            <Rule max="0" path="/items[at0028]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Duration</includedTypes>
+                    <includedTypes>Interval</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0021]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="1" path="/items[at0189]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>SNOMED-CT::255362007::Subjective observation (qualifier value)</includedValues>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0180]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0003]"/>
+            <Rule max="0" path="/items[at0018]"/>
+            <Rule max="0" path="/items[at0018]/items[at0019]"/>
+            <Rule max="0" path="/items[at0018]/items[at0017]"/>
+            <Rule max="0" path="/items[at0018]/items[at0056]"/>
+            <Rule max="0" path="/items[at0165]"/>
+            <Rule max="0" path="/items[at0165]/items[at0170]"/>
+            <Rule max="0" path="/items[at0165]/items[at0171]"/>
+            <Rule max="0" path="/items[at0165]/items[at0185]"/>
+            <Rule max="0" path="/items[at0190]"/>
+            <Rule max="0" path="/items[at0190]/items[at0193]"/>
+            <Rule max="0" path="/items[at0190]/items[at0195]"/>
+            <Rule max="0" path="/items[at0190]/items[at0196]"/>
+            <Rule max="0" path="/items[at0155]"/>
+            <Rule max="0" path="/items[at0037]"/>
+            <Rule max="0" path="/items[at0161]"/>
+            <Rule max="0" path="/items[at0057]"/>
+            <Rule max="0" path="/items[at0031]">
+                <constraint xsi:type="tem:countConstraint">
+                    <minMagnitude>0</minMagnitude>
+                    <includesMaximum>false</includesMaximum>
+                    <includesMinimum>true</includesMinimum>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0163]"/>
+        </Items>
+        <Items archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2" max="1" path="/data[at0001]/items[at0046]" xsi:type="tem:CLUSTER">
+            <Rule max="0" path="/items[at0004]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0060]"/>
+            <Rule max="0" path="/items[at0003]"/>
+            <Rule max="0" path="/items[at0098]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0102]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0083]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0089]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0001]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0107]"/>
+            <Rule max="0" path="/items[at0071]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0077]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Text</includedTypes>
+                    <includedTypes>Coded_text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0063]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule path="/items[at0073]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0110]"/>
+        </Items>
+    </definition>
+    <integrity_checks archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">808AFCC062571B42A5906F63A364C731</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.ctcae.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">8F96A89D77D4F736B57D36E1D2B697F4</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.symptom_sign.v2" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">ACC270A416E5CC83F434D45833C039EB</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">D0FD295F81B2BD1EC60C84C986331F15</digest>
+    </integrity_checks>
+</template>
