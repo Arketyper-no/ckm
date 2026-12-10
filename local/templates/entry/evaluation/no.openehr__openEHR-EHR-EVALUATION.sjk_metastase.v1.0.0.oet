@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="openEHR/v1/Template">
+    <id>e59f9b82-fffb-4fa9-a8ca-d66d695b055f</id>
+    <name>no.openehr__openEHR-EHR-EVALUATION.sjk_metastase.v1.0.0</name>
+    <description>
+        <original_author>
+            <item>
+                <key>date</key>
+                <value>2025-06-17</value>
+            </item>
+            <item>
+                <key>name</key>
+                <value>Bjørn Næss</value>
+            </item>
+            <item>
+                <key>organisation</key>
+                <value>DIPS AS</value>
+            </item>
+            <item>
+                <key>email</key>
+                <value>bna@dips.no</value>
+            </item>
+        </original_author>
+        <lifecycle_state>in_development</lifecycle_state>
+        <details>
+            <purpose>Datamodell for metastaser. Modellen dekker alle former for sekundærtumor, dvs. både regionale lymfeknutemetastaser og øvrige metastaser.</purpose>
+            <keywords>
+                <item>SJK, metastaser</item>
+            </keywords>
+        </details>
+        <other_details>
+            <item>
+                <key>licence</key>
+                <value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value>
+            </item>
+            <item>
+                <key>custodian_organisation</key>
+                <value>openEHR Foundation</value>
+            </item>
+            <item>
+                <key>original_namespace</key>
+                <value>org.openehr</value>
+            </item>
+            <item>
+                <key>original_publisher</key>
+                <value>openEHR Foundation</value>
+            </item>
+            <item>
+                <key>custodian_namespace</key>
+                <value>org.openehr</value>
+            </item>
+            <item>
+                <key>MD5-CAM-1.0.1</key>
+                <value>f7c80b67dc0537e71df9dc80a87e769e</value>
+            </item>
+            <item>
+                <key>PARENT:MD5-CAM-1.0.1</key>
+                <value>808AFCC062571B42A5906F63A364C731</value>
+            </item>
+            <item>
+                <key>sem_ver</key>
+                <value>2.1.0</value>
+            </item>
+            <item>
+                <key>build_uid</key>
+                <value>1ead34f2-7f0e-4b34-b3bb-9d0cb5e07564</value>
+            </item>
+            <item>
+                <key>original_language</key>
+                <value>ISO_639-1::nb</value>
+            </item>
+        </other_details>
+    </description>
+    <definition archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" xsi:type="tem:EVALUATION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Rule name="Metastase" path="/data[at0001]/items[at0002]">
+            <constraint xsi:type="tem:textConstraint">
+                <includedValues>SNOMED-CT::399374009::Metastase i regionale lymfeknuter</includedValues>
+                <includedValues>SNOMED-CT::128462008::Metastase</includedValues>
+            </constraint>
+        </Rule>
+        <Rule max="1" path="/data[at0001]/items[at0079]">
+            <constraint xsi:type="tem:textConstraint">
+                <includedValues>SNOMED-CT::410674003::Regional</includedValues>
+                <includedValues>SNOMED-CT::261007001::Fjern</includedValues>
+            </constraint>
+        </Rule>
+        <Rule max="0" path="/data[at0001]/items[at0012]">
+            <constraint xsi:type="tem:textConstraint">
+                <includedValues>SNOMED-CT::39607008::Lunge</includedValues>
+                <includedValues>SNOMED-CT::113192009::Skjelett</includedValues>
+                <includedValues>SNOMED-CT::21483005::CNS (sentralnervesystemet)</includedValues>
+                <includedValues>SNOMED-CT::59441001::Lymfeknuter</includedValues>
+                <includedValues>SNOMED-CT::68171009::Aksillær lymfeknute</includedValues>
+                <includedValues>SNOMED-CT::10200004::Lever</includedValues>
+                <includedValues>SNOMED-CT::87784001::Bløtvev</includedValues>
+                <includedValues>SNOMED-CT::82849001::Retroperitoneum</includedValues>
+                <includedValues>SNOMED-CT::15425007::Peritoneum</includedValues>
+                <includedValues>SNOMED-CT::33840008::Periosteum</includedValues>
+                <includedValues>SNOMED-CT::699602007::Abdominale organer annet enn lever</includedValues>
+                <includedValues>SNOMED-CT::12738006::Hjerne</includedValues>
+                <includedValues>SNOMED-CT::14016003::Benmarg</includedValues>
+                <includedValues>SNOMED-CT::39937001::Hud</includedValues>
+                <includedValues>SNOMED-CT::71616004::Muskulatur</includedValues>
+                <includedValues>SNOMED-CT::3120008::Pleura</includedValues>
+                <includedValues>SNOMED-CT::113276009::Tarm</includedValues>
+                <includedValues>SNOMED-CT::69695003::Magesekk</includedValues>
+                <includedValues>SNOMED-CT::431938005::Urinveier</includedValues>
+                <includedValues>SNOMED-CT::74964007::Annet</includedValues>
+            </constraint>
+        </Rule>
+        <Rule max="0" path="/data[at0001]/items[at0078]"/>
+        <Rule max="0" path="/data[at0001]/items[at0077]"/>
+        <Rule max="0" path="/data[at0001]/items[at0005]">
+            <constraint xsi:type="tem:multipleConstraint">
+                <includedTypes>Coded_text</includedTypes>
+                <includedTypes>Text</includedTypes>
+            </constraint>
+        </Rule>
+        <Rule max="0" path="/data[at0001]/items[at0072]">
+            <constraint xsi:type="tem:textConstraint">
+                <includedValues>Nyoppstått kreft</includedValues>
+                <includedValues>Residiv</includedValues>
+                <includedValues>Sekundær primær kreft</includedValues>
+            </constraint>
+        </Rule>
+        <Rule max="0" path="/data[at0001]/items[at0030]"/>
+        <Rule path="/data[at0001]/items[at0073]">
+            <constraint xsi:type="tem:multipleConstraint">
+                <includedTypes>Coded_text</includedTypes>
+            </constraint>
+        </Rule>
+        <Rule max="0" path="/data[at0001]/items[at0069]"/>
+        <Items archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+            <Rule path="/items[at0001]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>SNOMED-CT::39607008::Lunge</includedValues>
+                    <includedValues>SNOMED-CT::113192009::Skjelett</includedValues>
+                    <includedValues>SNOMED-CT::21483005::CNS (sentralnervesystemet)</includedValues>
+                    <includedValues>SNOMED-CT::59441001::Lymfeknuter</includedValues>
+                    <includedValues>SNOMED-CT::68171009::Aksillær lymfeknute</includedValues>
+                    <includedValues>SNOMED-CT::10200004::Lever</includedValues>
+                    <includedValues>SNOMED-CT::87784001::Bløtvev</includedValues>
+                    <includedValues>SNOMED-CT::82849001::Retroperitoneum</includedValues>
+                    <includedValues>SNOMED-CT::15425007::Peritoneum</includedValues>
+                    <includedValues>SNOMED-CT::33840008::Periosteum</includedValues>
+                    <includedValues>SNOMED-CT::699602007::Abdominale organer annet enn lever</includedValues>
+                    <includedValues>SNOMED-CT::12738006::Hjerne</includedValues>
+                    <includedValues>SNOMED-CT::14016003::Benmarg</includedValues>
+                    <includedValues>SNOMED-CT::12738006::Hjerne</includedValues>
+                    <includedValues>SNOMED-CT::39937001::Hud</includedValues>
+                    <includedValues>SNOMED-CT::71616004::Muskulatur</includedValues>
+                    <includedValues>SNOMED-CT::3120008::Pleura</includedValues>
+                    <includedValues>SNOMED-CT::113276009::Tarm</includedValues>
+                    <includedValues>SNOMED-CT::69695003::Magesekk</includedValues>
+                    <includedValues>SNOMED-CT::431938005::Urinveier</includedValues>
+                    <includedValues>SNOMED-CT::74964007::Annet</includedValues>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0065]"/>
+            <Rule path="/items[at0002]">
+                <constraint xsi:type="tem:textConstraint">
+                    <excludedValues>local::at0083</excludedValues>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0064]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0055]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+        </Items>
+        <Items archetype_id="openEHR-EHR-CLUSTER.clinical_evidence.v1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+            <Rule path="/items[at0003]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>SNOMED-CT::128462008::Metastatic malignant neoplasm (disorder)</includedValues>
+                    <includedValues>SNOMED-CT::399374009::Regional lymph node metastasis present (finding)</includedValues>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0004]"/>
+            <Rule max="0" path="/items[at0005]"/>
+            <Rule max="0" path="/items[at0026]"/>
+            <Rule path="/items[at0022]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>SNOMED-CT::58147004::Klinisk vurdering</includedValues>
+                    <includedValues>SNOMED-CT::113011001::Palpasjon</includedValues>
+                    <includedValues>SNOMED-CT::363679005::Bildediagnostikk</includedValues>
+                    <includedValues>SNOMED-CT::116147009::Cytologi</includedValues>
+                    <includedValues>SNOMED-CT::86273004::Biopsi</includedValues>
+                    <includedValues>SNOMED-CT::65801008::Reseksjon</includedValues>
+                    <includedValues>SNOMED-CT::74964007::Annet</includedValues>
+                    <includedValues>SNOMED-CT::69466000::Ukjent</includedValues>
+                </constraint>
+            </Rule>
+            <Rule name="Spesifiser annen metode" path="/items[at0001]"/>
+            <Rule max="0" path="/items[at0023]"/>
+        </Items>
+        <Items archetype_id="openEHR-EHR-CLUSTER.problem_diagnosis_dips.v0" max="1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+            <Rule path="/items[at0001]">
+                <constraint xsi:type="tem:textConstraint">
+                    <termQueryId queryName="ICD10" terminologyID="ICD10"/>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/items[at0002]"/>
+            <Rule max="0" path="/items[at0003]"/>
+        </Items>
+    </definition>
+    <integrity_checks archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">808AFCC062571B42A5906F63A364C731</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">50FC8A4E53830E22AF210F49492476F8</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.clinical_evidence.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">09B7BA1910813627AA96976C38DA73FF</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.problem_diagnosis_dips.v0" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">C51E8F325AEAE52E279CF818D1151277</digest>
+    </integrity_checks>
+</template>
