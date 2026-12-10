@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="openEHR/v1/Template">
+    <id>94091240-28f8-4909-8f3c-2c87cdcb76dc</id>
+    <name>no.openehr__openEHR-EHR-SECTION.sjk_kartlegging_symptom.v1.0.0</name>
+    <description>
+        <original_author>
+            <item>
+                <key>date</key>
+                <value>2025-04-07</value>
+            </item>
+            <item>
+                <key>name</key>
+                <value>SJK</value>
+            </item>
+        </original_author>
+        <lifecycle_state>in_development</lifecycle_state>
+        <details>
+            <purpose>For å kartlegge symptomer/sykdomstegn i forbindelse med regionalt prosjekt for fellels strukturert kreftjournal (SJK).</purpose>
+            <use>Brukes for å kartlegge symptom/sykdomstegn. 
+Hvis kartleggingen viser at det foreligger et bestemt symptom/sykdomstegn i spesifikk detaljer, skal dette symptomet/sykdomstegnet arves ned i	
+openEHR-EHR-CLUSTER.symptom_sign.v2 arketypen som ligger i slotet Ytterligere detaljer i kartleggingsarketypen, slik at de er dokumentert i en arketype laget til dette formålet.</use>
+        </details>
+        <other_details>
+            <item>
+                <key>licence</key>
+                <value/>
+            </item>
+            <item>
+                <key>custodian_organisation</key>
+                <value/>
+            </item>
+            <item>
+                <key>original_namespace</key>
+                <value/>
+            </item>
+            <item>
+                <key>original_publisher</key>
+                <value/>
+            </item>
+            <item>
+                <key>custodian_namespace</key>
+                <value/>
+            </item>
+            <item>
+                <key>sem_ver</key>
+                <value>10.1.2</value>
+            </item>
+            <item>
+                <key>build_uid</key>
+                <value>683bd914-8412-4619-8b34-7fdd97e5bc2c</value>
+            </item>
+            <item>
+                <key>PARENT:MD5-CAM-1.0.1</key>
+                <value>9D358EB1048EA1401802C3E1FDFB9A29</value>
+            </item>
+            <item>
+                <key>MD5-CAM-1.0.1</key>
+                <value>d6f6f43043c55b7e9b5704affdbc3431</value>
+            </item>
+            <item>
+                <key>original_language</key>
+                <value>ISO_639-1::nb</value>
+            </item>
+        </other_details>
+    </description>
+    <definition archetype_id="openEHR-EHR-SECTION.adhoc.v1" concept_name="Templat-overskrift" name="Kartlegging symptom" xsi:type="tem:SECTION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Item archetype_id="openEHR-EHR-OBSERVATION.symptom_sign_screening.v1" concept_name="Kartleggingsspørsmål om symptomer/sykdomstegn" max="1" name="Kartlegging  av symptomer/sykdomstegn" path="/items" xsi:type="tem:OBSERVATION">
+            <Rule max="1" path="/data[at0001]/events[at0002]">
+                <eventConstraint>
+                    <allowedType>PointInTime</allowedType>
+                </eventConstraint>
+            </Rule>
+            <Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0034]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>no.onk.kartlegging::05::Symptom</includedValues>
+                </constraint>
+            </Rule>
+            <Rule max="1" path="/data[at0001]/events[at0002]/data[at0003]/items[at0028]">
+                <constraint xsi:type="tem:textConstraint">
+                    <excludedValues>local::at0040</excludedValues>
+                </constraint>
+            </Rule>
+            <Rule max="1" name="Debut første symptom/sykdomstegn" path="/data[at0001]/events[at0002]/data[at0003]/items[at0029]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Date_Time</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0036]"/>
+            <Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0022]/items[at0004]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>SNOMED-CT::22253000::Smerter (finding)</includedValues>
+                    <includedValues>SNOMED-CT::247347003::Ubehag (finding)</includedValues>
+                </constraint>
+            </Rule>
+            <Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0022]/items[at0005]">
+                <constraint xsi:type="tem:textConstraint">
+                    <excludedValues>local::at0027</excludedValues>
+                    <excludedValues>local::at0041</excludedValues>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0022]/items[at0037]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Duration</includedTypes>
+                    <includedTypes>Interval</includedTypes>
+                    <includedTypes>Date_Time</includedTypes>
+                    <includedTypes>Interval</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0022]/items[at0035]"/>
+            <Items archetype_id="openEHR-EHR-CLUSTER.symptom_sign.v2" max="1" path="/data[at0001]/events[at0002]/data[at0003]/items[at0022]/items[at0026]" xsi:type="tem:CLUSTER">
+                <Rule path="/items[at0001]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::22253000::Smerter (finding)</includedValues>
+                        <includedValues>SNOMED-CT::247347003::Ubehag (finding)</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0151]"/>
+                <Rule max="0" path="/items[at0175]"/>
+                <Rule max="0" path="/items[at0186]"/>
+                <Rule max="0" path="/items[at0152]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Date_Time</includedTypes>
+                        <includedTypes>Interval</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0164]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Duration</includedTypes>
+                        <includedTypes>Interval</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0200]"/>
+                <Rule max="0" path="/items[at0028]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Duration</includedTypes>
+                        <includedTypes>Interval</includedTypes>
+                        <includedTypes>Text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0021]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Coded_text</includedTypes>
+                        <includedTypes>Text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0189]"/>
+                <Rule max="0" path="/items[at0180]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Coded_text</includedTypes>
+                        <includedTypes>Text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0003]"/>
+                <Rule max="0" path="/items[at0018]"/>
+                <Rule max="0" path="/items[at0018]/items[at0019]"/>
+                <Rule max="0" path="/items[at0018]/items[at0017]"/>
+                <Rule max="0" path="/items[at0018]/items[at0056]"/>
+                <Rule max="0" path="/items[at0165]"/>
+                <Rule max="0" path="/items[at0165]/items[at0170]"/>
+                <Rule max="0" path="/items[at0165]/items[at0171]"/>
+                <Rule max="0" path="/items[at0165]/items[at0185]"/>
+                <Rule max="0" path="/items[at0190]"/>
+                <Rule max="0" path="/items[at0190]/items[at0193]"/>
+                <Rule max="0" path="/items[at0190]/items[at0195]"/>
+                <Rule max="0" path="/items[at0190]/items[at0196]"/>
+                <Rule max="0" path="/items[at0155]"/>
+                <Rule max="0" path="/items[at0037]"/>
+                <Rule max="0" path="/items[at0161]"/>
+                <Rule max="0" path="/items[at0057]"/>
+                <Rule max="0" path="/items[at0031]">
+                    <constraint xsi:type="tem:countConstraint">
+                        <minMagnitude>0</minMagnitude>
+                        <includesMaximum>false</includesMaximum>
+                        <includesMinimum>true</includesMinimum>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0163]"/>
+            </Items>
+        </Item>
+    </definition>
+    <integrity_checks archetype_id="openEHR-EHR-SECTION.adhoc.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">9D358EB1048EA1401802C3E1FDFB9A29</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-OBSERVATION.symptom_sign_screening.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">2C619AEB7356EC3C65163C23789A74C1</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.symptom_sign.v2" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">ACC270A416E5CC83F434D45833C039EB</digest>
+    </integrity_checks>
+</template>
