@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <template xmlns="openEHR/v1/Template">
     <id>5f3f1937-4eca-4b2b-8e76-2a0f8e8b872c</id>
-    <name>no.openehr__openEHR-EHR-SECTION.sjk_tidligere_kreftbehandling.v1.0.0</name>
+    <name>no.openehr__openEHR-EHR-SECTION.sjk_tidligere_kreftbehandling.v1.0.0 (3)</name>
     <description>
         <original_author>
             <item>
@@ -23,10 +23,12 @@
         </original_author>
         <lifecycle_state>in_development</lifecycle_state>
         <details>
-            <purpose>To provide a generic section header which will be renamed in a template to suit a specific clinical context.</purpose>
-            <use>Use to construct a section heading in a template that will be renamed to suit the specific clinical context. For example: "Ad hoc heading" renamed to "Examination findings".</use>
-            <misuse>Not to be left unchanged in a template.</misuse>
-            <copyright>© openEHR Foundation</copyright>
+            <purpose>For å registrere tidligere kreftbehandling i forbindelse med prosjektet Strukturert kreftjournal.</purpose>
+            <use>Brukes for å registrere tidligere kreftbehandling i forbindelse med prosjektet Strukturert kreftjournal.
+
+Småtemplatet kan benyttes utenfor Strukturert kreftjournal hvor det lagres data om tidligere kreftbehandling.
+
+Mønsteret må gås igjennom igjen når intervensjonssammendraget er ferdig og publisert</use>
         </details>
         <other_details>
             <item>
@@ -51,7 +53,7 @@
             </item>
             <item>
                 <key>MD5-CAM-1.0.1</key>
-                <value>56b41322d874e9ecd3ed24858b6489d4</value>
+                <value>f1ed24367aa68f98ddf7a50f97a8d735</value>
             </item>
             <item>
                 <key>PARENT:MD5-CAM-1.0.1</key>
@@ -67,16 +69,16 @@
             </item>
             <item>
                 <key>build_uid</key>
-                <value>4d0f2c27-c0f5-468d-8584-27b45f55b090</value>
+                <value>c319ddb3-0aac-482b-b57d-2688f012ac3d</value>
             </item>
             <item>
                 <key>original_language</key>
-                <value>ISO_639-1::en</value>
+                <value>ISO_639-1::nb</value>
             </item>
         </other_details>
     </description>
-    <definition archetype_id="openEHR-EHR-SECTION.adhoc.v1" xsi:type="tem:SECTION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-        <Item archetype_id="openEHR-EHR-OBSERVATION.procedure_screening.v1" concept_name="Procedure screening questionnaire" max="1" name="Kartlegging om tidligere kreftbehandling" path="/items" xsi:type="tem:OBSERVATION">
+    <definition archetype_id="openEHR-EHR-SECTION.adhoc.v1" concept_name="Templat-overskrift" name="Tidligere kreftbehandling" xsi:type="tem:SECTION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Item archetype_id="openEHR-EHR-OBSERVATION.procedure_screening.v1" concept_name="Kartleggingsspørsmål om prosedyrer" max="1" name="Kartlegging om tidligere kreftbehandling" path="/items" xsi:type="tem:OBSERVATION">
             <Rule max="1" path="/data[at0001]/events[at0002]">
                 <eventConstraint>
                     <allowedType>PointInTime</allowedType>
@@ -92,6 +94,7 @@
                     <excludedValues>local::at0042</excludedValues>
                 </constraint>
             </Rule>
+            <Rule name="Merknad om tidligere kreftbehandling" path="/data[at0001]/events[at0002]/data[at0003]/items[at0041]"/>
             <Rule path="/data[at0001]/events[at0002]/data[at0003]/items[at0022]/items[at0004]">
                 <constraint xsi:type="tem:textConstraint">
                     <includedValues>SNOMED-CT::128303001::Kirurgisk fjerning</includedValues>
@@ -127,6 +130,7 @@
                     <includedTypes>Date_Time</includedTypes>
                 </constraint>
             </Rule>
+            <Rule name="Merknad" path="/data[at0001]/events[at0002]/data[at0003]/items[at0022]/items[at0025]"/>
         </Item>
     </definition>
     <integrity_checks archetype_id="openEHR-EHR-SECTION.adhoc.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
