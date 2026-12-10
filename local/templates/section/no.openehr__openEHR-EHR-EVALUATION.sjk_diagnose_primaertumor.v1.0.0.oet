@@ -1,0 +1,1265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="openEHR/v1/Template">
+    <id>98165c36-e738-4b3b-b798-343e65fc5cf9</id>
+    <name>no.openehr__openEHR-EHR-EVALUATION.sjk_diagnose_primaertumor.v1.0.0</name>
+    <description>
+        <original_author>
+            <item>
+                <key>date</key>
+                <value>2025-12-09</value>
+            </item>
+        </original_author>
+        <lifecycle_state>in_development</lifecycle_state>
+        <details>
+            <use>I templatet på arketyper.no benyttes arktypene CLUSTER.problem_diagnosis_dips.v0 og CLUSTER.oncology_problem_details_dips.v0. I faktisk implementasjon er disse tatt i bruk versjon 1.0.
+Se templat på codeberg: https://codeberg.org/openEHR-no/strukturert-journal-kreft-sjk-dokumentasjon/src/branch/main/SJK_standardiserte_templater/Prim%C3%A6rtumor_diagnose</use>
+        </details>
+        <other_details>
+            <item>
+                <key>licence</key>
+                <value>This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.</value>
+            </item>
+            <item>
+                <key>custodian_organisation</key>
+                <value>openEHR Foundation</value>
+            </item>
+            <item>
+                <key>original_namespace</key>
+                <value>org.openehr</value>
+            </item>
+            <item>
+                <key>original_publisher</key>
+                <value>openEHR Foundation</value>
+            </item>
+            <item>
+                <key>custodian_namespace</key>
+                <value>org.openehr</value>
+            </item>
+            <item>
+                <key>MD5-CAM-1.0.1</key>
+                <value>908e96c36ff586b9809f640fd2d2dfaa</value>
+            </item>
+            <item>
+                <key>PARENT:MD5-CAM-1.0.1</key>
+                <value>9D358EB1048EA1401802C3E1FDFB9A29</value>
+            </item>
+            <item>
+                <key>sem_ver</key>
+                <value>29.1.0</value>
+            </item>
+            <item>
+                <key>build_uid</key>
+                <value>056fbac8-548f-43af-b401-d0a3aebe3aa7</value>
+            </item>
+            <item>
+                <key>original_language</key>
+                <value>ISO_639-1::nb</value>
+            </item>
+        </other_details>
+    </description>
+    <annotations path="[openEHR-EHR-SECTION.adhoc.v1]/items[openEHR-EHR-SECTION.adhoc.v1]/items[openEHR-EHR-EVALUATION.problem_diagnosis.v1, 'Problem/diagnose (inkl TNM) overordnet']/data[at0001]/items[openEHR-EHR-CLUSTER.clinical_evidence.v1]">
+        <items>
+            <item>
+                <key>1</key>
+                <value>Vises bare når Tumor cT = 0 eller X og Lymfeknuter cN = 0 eller X og Ingen Metastaser = true eller Fjernmet Ikke US = true</value>
+            </item>
+        </items>
+    </annotations>
+    <annotations path="[openEHR-EHR-SECTION.adhoc.v1]/items[openEHR-EHR-SECTION.adhoc.v1]/items[openEHR-EHR-EVALUATION.problem_diagnosis.v1, 'Problem/diagnose (inkl TNM) Høyre']/data[at0001]/items[openEHR-EHR-CLUSTER.clinical_evidence.v1]">
+        <items>
+            <item>
+                <key>1</key>
+                <value>Vises bare når Tumor cT = 0 eller X og Lymfeknuter cN = 0 eller X og Ingen Metastaser = true eller Fjernmet Ikke US = true</value>
+            </item>
+        </items>
+    </annotations>
+    <annotations path="[openEHR-EHR-SECTION.adhoc.v1]/items[openEHR-EHR-SECTION.adhoc.v1]/items[openEHR-EHR-EVALUATION.problem_diagnosis.v1, 'Problem/diagnose (inkl TNM) Venstre']/data[at0001]/items[openEHR-EHR-CLUSTER.clinical_evidence.v1]">
+        <items>
+            <item>
+                <key>1</key>
+                <value>Vises bare når Tumor cT = 0 eller X og Lymfeknuter cN = 0 eller X og Ingen Metastaser = true eller Fjernmet Ikke US = true</value>
+            </item>
+        </items>
+    </annotations>
+    <definition archetype_id="openEHR-EHR-SECTION.adhoc.v1" concept_name="Templat-overskrift" name="Primærtumor" xsi:type="tem:SECTION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Item archetype_id="openEHR-EHR-SECTION.adhoc.v1" concept_name="Templat-overskrift" max="1" name="Problem/diagnose utredning" path="/items" xsi:type="tem:SECTION">
+            <Item archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" concept_name="Problem/diagnose" max="1" name="Problem/diagnose (inkl TNM) overordnet" path="/items" xsi:type="tem:EVALUATION">
+                <Rule name="Diagnose" path="/data[at0001]/items[at0002]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::55342001::Neoplastisk sykdom</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0079]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::399506006::Multifokal tumor</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule name="Merknad om diagnosen" path="/data[at0001]/items[at0009]"/>
+                <Rule max="1" name="Beliggenhet" path="/data[at0001]/items[at0012]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::??::Bryst</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule path="/data[at0001]/items[at0078]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::1340012009::Stråleindusert</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0077]"/>
+                <Rule max="0" path="/data[at0001]/items[at0005]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Coded_text</includedTypes>
+                        <includedTypes>Text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0072]"/>
+                <Rule max="0" path="/data[at0001]/items[at0030]"/>
+                <Rule path="/data[at0001]/items[at0073]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <excludedValues>local::at0075</excludedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0069]"/>
+                <Items archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" max="1" path="/data[at0001]/items[at0039]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0065]"/>
+                    <Rule max="0" path="/items[at0064]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0055]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <excludedValues>local::at0056</excludedValues>
+                            <excludedValues>local::at0057</excludedValues>
+                            <excludedValues>local::at0058</excludedValues>
+                            <excludedValues>local::at0059</excludedValues>
+                            <excludedValues>local::at0060</excludedValues>
+                            <excludedValues>local::at0063</excludedValues>
+                        </constraint>
+                    </Rule>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2" path="/data[at0001]/items[at0039]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0004]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0060]"/>
+                    <Rule max="0" path="/items[at0003]"/>
+                    <Rule max="0" path="/items[at0098]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0102]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule name="Residivert" path="/items[at0083]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0089]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0001]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0107]"/>
+                    <Rule max="0" path="/items[at0077]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Text</includedTypes>
+                            <includedTypes>Coded_text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0063]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0073]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Boolean</includedTypes>
+                            <includedTypes>Coded_text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0110]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.problem_diagnosis_dips.v0" max="1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule name="Diagnose ICD-10" path="/items[at0001]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <termQueryId queryName="ICD10" terminologyID="ICD10"/>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule name="Merknad ICD-10" path="/items[at0003]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.oncology_problem_details_dips.v0" max="1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule name="Tumorutbredelsesmønster" path="/items[at0003]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.symptom_sign.v2" concept_name="Symptom/Sykdomstegn" name="Tumorspesifikke symptomer/sykdomstegn" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0151]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule max="0" path="/items[at0175]"/>
+                    <Rule max="0" path="/items[at0186]"/>
+                    <Rule max="0" path="/items[at0152]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Date_Time</includedTypes>
+                            <includedTypes>Interval</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0164]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Text</includedTypes>
+                            <includedTypes>Duration</includedTypes>
+                            <includedTypes>Interval</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0200]"/>
+                    <Rule max="0" path="/items[at0028]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Duration</includedTypes>
+                            <includedTypes>Interval</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0021]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0189]"/>
+                    <Rule max="0" path="/items[at0180]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0003]"/>
+                    <Rule max="0" path="/items[at0018]"/>
+                    <Rule max="0" path="/items[at0018]/items[at0019]"/>
+                    <Rule max="0" path="/items[at0018]/items[at0017]"/>
+                    <Rule max="0" path="/items[at0018]/items[at0056]"/>
+                    <Rule max="0" path="/items[at0165]"/>
+                    <Rule max="0" path="/items[at0165]/items[at0170]"/>
+                    <Rule max="0" path="/items[at0165]/items[at0171]"/>
+                    <Rule max="0" path="/items[at0165]/items[at0185]"/>
+                    <Rule max="0" path="/items[at0190]"/>
+                    <Rule max="0" path="/items[at0190]/items[at0193]"/>
+                    <Rule max="0" path="/items[at0190]/items[at0195]"/>
+                    <Rule max="0" path="/items[at0190]/items[at0196]"/>
+                    <Rule max="0" path="/items[at0155]"/>
+                    <Rule max="0" path="/items[at0037]"/>
+                    <Rule max="0" path="/items[at0161]"/>
+                    <Rule max="0" path="/items[at0057]"/>
+                    <Rule max="0" path="/items[at0031]">
+                        <constraint xsi:type="tem:countConstraint">
+                            <minMagnitude>0</minMagnitude>
+                            <includesMaximum>false</includesMaximum>
+                            <includesMinimum>true</includesMinimum>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0163]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.clinical_evidence.v1" concept_name="Klinisk grunnlag" max="0" name="Klinisk sikker kreft ved utredningstidspunktet" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule name="Klinisk sikker kreft ved utredningstidspunktet?" path="/items[at0003]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>?? lokalt kode??::?::Er dette en kreftdiagnose på grunnlag av kliniske funn)</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0004]"/>
+                    <Rule path="/items[at0005]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>SNOMED-CT::373795004::Bekreftet (kreftdiagnose på grunnlag av kliniske funn)</includedValues>
+                            <includedValues>SNOMED-CT::86251006::Tumor med usikker maligniitetspotensial (Neoplasm of uncertain behavior (morphologic abnormality))</includedValues>
+                            <includedValues>SNOMED-CT::127569003::Tumor in situ, morfologi ( In situ neoplasm (morphologic abnormality))</includedValues>
+                            <includedValues>SNOMED-CT::1269006002::Noninvasive premalignant neoplasm (morphologic abnormality)</includedValues>
+                            <includedValues>SNOMED-CT::395100000::Ingen tegn til malign neoplasme/kreft</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0006]"/>
+                    <Rule max="0" path="/items[at0026]"/>
+                    <Rule path="/items[at0022]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>SNOMED-CT::373795004::Bekreftet (kreftdiagnose på grunnlag av kliniske funn)</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0001]"/>
+                    <Rule max="0" path="/items[at0023]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.tnm-pathological.v1" concept_name="TNM-klassifikasjon patologi" max="1" name="pTNM-klassifikasjon patologi" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0001]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule path="/items[at0003.1]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::pTX::pTX</includedValues>
+                            <includedValues>no.onk.tmn::pT0::pT0</includedValues>
+                            <includedValues>no.onk.tmn::pTis::pTis</includedValues>
+                            <includedValues>no.onk.tmn::pTis (DCIS)::pTis (DCIS)</includedValues>
+                            <includedValues>no.onk.tmn::pTis (LCIS)::pTis (LCIS)</includedValues>
+                            <includedValues>no.onk.tmn::pTis (Paget)::pTis (Paget)</includedValues>
+                            <includedValues>no.onk.tmn::pT1::pT1</includedValues>
+                            <includedValues>no.onk.tmn::pT1mic::pT1mic</includedValues>
+                            <includedValues>no.onk.tmn::pT1a::pT1a</includedValues>
+                            <includedValues>no.onk.tmn::pT1b::pT1b</includedValues>
+                            <includedValues>no.onk.tmn::pT1c::pT1c</includedValues>
+                            <includedValues>no.onk.tmn::pT2::pT2</includedValues>
+                            <includedValues>no.onk.tmn::pT3::pT3</includedValues>
+                            <includedValues>no.onk.tmn::pT4::pT4</includedValues>
+                            <includedValues>no.onk.tmn::pT4a::pT4a</includedValues>
+                            <includedValues>no.onk.tmn::pT4b::pT4b</includedValues>
+                            <includedValues>no.onk.tmn::pT4c::pT4c</includedValues>
+                            <includedValues>no.onk.tmn::pT4d::pT4d</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0004.1]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::pNX::pNX</includedValues>
+                            <includedValues>no.onk.tmn::pN0::pN0</includedValues>
+                            <includedValues>no.onk.tmn::pN0(i-)::pN0(i-)</includedValues>
+                            <includedValues>no.onk.tmn::pN0(i+)::pN0(i+)</includedValues>
+                            <includedValues>no.onk.tmn::pN0(mol-)::pN0(mol-)</includedValues>
+                            <includedValues>no.onk.tmn::pN0(mol+)::pN0(mol+)</includedValues>
+                            <includedValues>no.onk.tmn::pN1mi::pN1mi</includedValues>
+                            <includedValues>no.onk.tmn::pN1::pN1</includedValues>
+                            <includedValues>no.onk.tmn::pN1a::pN1a</includedValues>
+                            <includedValues>no.onk.tmn::pN1b::pN1b</includedValues>
+                            <includedValues>no.onk.tmn::pN1c::pN1c</includedValues>
+                            <includedValues>no.onk.tmn::pN2::pN2</includedValues>
+                            <includedValues>no.onk.tmn::pN2a::pN2a</includedValues>
+                            <includedValues>no.onk.tmn::pN2b::pN2b</includedValues>
+                            <includedValues>no.onk.tmn::pN3::pN3</includedValues>
+                            <includedValues>no.onk.tmn::pN3a::pN3a</includedValues>
+                            <includedValues>no.onk.tmn::pN3b::pN3b</includedValues>
+                            <includedValues>no.onk.tmn::pN3c::pN3c</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0005.1]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::pM0::pM0</includedValues>
+                            <includedValues>no.onk.tmn::pM1::pM1</includedValues>
+                            <includedValues>no.onk.tmn::pMX::pMX</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0006]"/>
+                    <Rule max="0" path="/items[at0007]"/>
+                    <Rule max="0" path="/items[at0012]"/>
+                    <Rule max="0" path="/items[at0016]"/>
+                    <Rule max="0" path="/items[at0021]"/>
+                    <Rule path="/items[at0025.1]">
+                        <constraint xsi:type="tem:countConstraint">
+                            <minMagnitude>1</minMagnitude>
+                            <includesMaximum>false</includesMaximum>
+                            <includesMinimum>true</includesMinimum>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0026]"/>
+                    <Rule max="0" path="/items[at0028]"/>
+                    <Rule max="0" path="/items[at0031.1]"/>
+                    <Rule path="/items[at0032]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>UICC-TNM-VERSION::Edition8::UICC TNM Versjon 8</includedValues>
+                            <includedValues>UICC-TNM-VERSION::Edition9::UICC TNM Versjon 9</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0.1]"/>
+                    <Rule max="0" path="/items[at0.2]"/>
+                    <Rule max="0" path="/items[at0.3]"/>
+                    <Rule max="0" name="Fjernmetastase ITC" path="/items[at0.8]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.tnm.v1" concept_name="TNM-klassifikasjon klinisk" max="1" name="cTNM-klassifikasjon klinisk" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0001]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule path="/items[at0003]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::TX::cTX</includedValues>
+                            <includedValues>no.onk.tmn::T0::cT0</includedValues>
+                            <includedValues>no.onk.tmn::Tis::cTis</includedValues>
+                            <includedValues>no.onk.tmn::Tis (DCIS)::cTis (DCIS)</includedValues>
+                            <includedValues>no.onk.tmn::Tis (LCIS)::cTis (LCIS)</includedValues>
+                            <includedValues>no.onk.tmn::Tis (Paget)::cTis (Paget)</includedValues>
+                            <includedValues>no.onk.tmn::T1::cT1</includedValues>
+                            <includedValues>no.onk.tmn::T1mic::cT1mic</includedValues>
+                            <includedValues>no.onk.tmn::T1a::cT1a</includedValues>
+                            <includedValues>no.onk.tmn::T1b::cT1b</includedValues>
+                            <includedValues>no.onk.tmn::T1c::cT1c</includedValues>
+                            <includedValues>no.onk.tmn::T2::cT2</includedValues>
+                            <includedValues>no.onk.tmn::T3::cT3</includedValues>
+                            <includedValues>no.onk.tmn::T4::cT4</includedValues>
+                            <includedValues>no.onk.tmn::T4a::cT4a</includedValues>
+                            <includedValues>no.onk.tmn::T4b::cT4b</includedValues>
+                            <includedValues>no.onk.tmn::T4c::cT4c</includedValues>
+                            <includedValues>no.onk.tmn::T4d::cT4d</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0004]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::NX::cNX</includedValues>
+                            <includedValues>no.onk.tmn::N0::cN0</includedValues>
+                            <includedValues>no.onk.tmn::N1::cN1</includedValues>
+                            <includedValues>no.onk.tmn::N2::cN2</includedValues>
+                            <includedValues>no.onk.tmn::N2a::cN2a</includedValues>
+                            <includedValues>no.onk.tmn::N2b::cN2b</includedValues>
+                            <includedValues>no.onk.tmn::N3::cN3</includedValues>
+                            <includedValues>no.onk.tmn::N3a::cN3a</includedValues>
+                            <includedValues>no.onk.tmn::N3b::cN3b</includedValues>
+                            <includedValues>no.onk.tmn::N3c::cN3c</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0005]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::M0::cM0</includedValues>
+                            <includedValues>no.onk.tmn::M0(i+)::cM0(i+)</includedValues>
+                            <includedValues>no.onk.tmn::M1::cM1</includedValues>
+                            <includedValues>no.onk.tmn::MX::cMX</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0006]"/>
+                    <Rule max="0" path="/items[at0007]"/>
+                    <Rule max="0" path="/items[at0012]"/>
+                    <Rule max="0" path="/items[at0016]"/>
+                    <Rule max="0" path="/items[at0021]"/>
+                    <Rule path="/items[at0025]">
+                        <constraint xsi:type="tem:countConstraint">
+                            <minMagnitude>1</minMagnitude>
+                            <includesMaximum>false</includesMaximum>
+                            <includesMinimum>true</includesMinimum>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0026]"/>
+                    <Rule max="0" path="/items[at0028]"/>
+                    <Rule max="0" path="/items[at0029]"/>
+                    <Rule path="/items[at0031]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tnm.stadium::0::Stadium 0</includedValues>
+                            <includedValues>no.onk.tnm.stadium::l::Stadium I</includedValues>
+                            <includedValues>no.onk.tnm.stadium::ll::Stadium ll</includedValues>
+                            <includedValues>no.onk.tnm.stadium::lll::Stadium lll</includedValues>
+                            <includedValues>no.onk.tnm.stadium::lV::Stadium lV</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0032]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>UICC-TNM-VERSION::Edition8::UICC TNM Versjon 8</includedValues>
+                            <includedValues>UICC-TNM-VERSION::Edition9::UICC TNM Versjon 9</includedValues>
+                        </constraint>
+                    </Rule>
+                </Items>
+            </Item>
+            <Item archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" concept_name="Problem/diagnose" max="1" name="Problem/diagnose (inkl TNM) Høyre" path="/items" xsi:type="tem:EVALUATION">
+                <Rule name="Diagnose" path="/data[at0001]/items[at0002]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::55342001::Neoplastisk sykdom</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0079]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::399506006::Multifokal tumor</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule name="Merknad om diagnosen" path="/data[at0001]/items[at0009]"/>
+                <Rule max="1" name="Beliggenhet" path="/data[at0001]/items[at0012]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::??::Bryst</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule path="/data[at0001]/items[at0078]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::1340012009::Stråleindusert</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0077]"/>
+                <Rule max="0" path="/data[at0001]/items[at0005]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Coded_text</includedTypes>
+                        <includedTypes>Text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0072]"/>
+                <Rule max="0" path="/data[at0001]/items[at0030]"/>
+                <Rule path="/data[at0001]/items[at0073]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <excludedValues>local::at0075</excludedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0069]"/>
+                <Items archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" max="1" path="/data[at0001]/items[at0039]" xsi:type="tem:CLUSTER">
+                    <Rule path="/items[at0002]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <excludedValues>local::at0003</excludedValues>
+                            <excludedValues>local::at0083</excludedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0064]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0055]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <excludedValues>local::at0056</excludedValues>
+                            <excludedValues>local::at0057</excludedValues>
+                            <excludedValues>local::at0058</excludedValues>
+                            <excludedValues>local::at0059</excludedValues>
+                            <excludedValues>local::at0060</excludedValues>
+                            <excludedValues>local::at0063</excludedValues>
+                        </constraint>
+                    </Rule>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2" path="/data[at0001]/items[at0039]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0004]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0060]"/>
+                    <Rule max="0" path="/items[at0003]"/>
+                    <Rule max="0" path="/items[at0098]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0102]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule name="Residivert" path="/items[at0083]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0089]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0001]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0107]"/>
+                    <Rule max="0" path="/items[at0077]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Text</includedTypes>
+                            <includedTypes>Coded_text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0063]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0073]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Boolean</includedTypes>
+                            <includedTypes>Coded_text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0110]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.problem_diagnosis_dips.v0" max="1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule name="Diagnose ICD-10" path="/items[at0001]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <termQueryId queryName="ICD10" terminologyID="ICD10"/>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule name="Merknad ICD-10" path="/items[at0003]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.oncology_problem_details_dips.v0" max="1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule name="Tumorutbredelsesmønster" path="/items[at0003]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.symptom_sign.v2" concept_name="Symptom/Sykdomstegn" name="Tumorspesifikke symptomer/sykdomstegn" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0151]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule max="0" path="/items[at0175]"/>
+                    <Rule max="0" path="/items[at0186]"/>
+                    <Rule max="0" path="/items[at0152]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Date_Time</includedTypes>
+                            <includedTypes>Interval</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0164]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Text</includedTypes>
+                            <includedTypes>Duration</includedTypes>
+                            <includedTypes>Interval</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0200]"/>
+                    <Rule max="0" path="/items[at0028]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Duration</includedTypes>
+                            <includedTypes>Interval</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0021]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0189]"/>
+                    <Rule max="0" path="/items[at0180]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0003]"/>
+                    <Rule max="0" path="/items[at0018]"/>
+                    <Rule max="0" path="/items[at0018]/items[at0019]"/>
+                    <Rule max="0" path="/items[at0018]/items[at0017]"/>
+                    <Rule max="0" path="/items[at0018]/items[at0056]"/>
+                    <Rule max="0" path="/items[at0165]"/>
+                    <Rule max="0" path="/items[at0165]/items[at0170]"/>
+                    <Rule max="0" path="/items[at0165]/items[at0171]"/>
+                    <Rule max="0" path="/items[at0165]/items[at0185]"/>
+                    <Rule max="0" path="/items[at0190]"/>
+                    <Rule max="0" path="/items[at0190]/items[at0193]"/>
+                    <Rule max="0" path="/items[at0190]/items[at0195]"/>
+                    <Rule max="0" path="/items[at0190]/items[at0196]"/>
+                    <Rule max="0" path="/items[at0155]"/>
+                    <Rule max="0" path="/items[at0037]"/>
+                    <Rule max="0" path="/items[at0161]"/>
+                    <Rule max="0" path="/items[at0057]"/>
+                    <Rule max="0" path="/items[at0031]">
+                        <constraint xsi:type="tem:countConstraint">
+                            <minMagnitude>0</minMagnitude>
+                            <includesMaximum>false</includesMaximum>
+                            <includesMinimum>true</includesMinimum>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0163]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.clinical_evidence.v1" concept_name="Klinisk grunnlag" max="0" name="Klinisk sikker kreft ved utredningstidspunktet" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule name="Klinisk sikker kreft ved utredningstidspunktet?" path="/items[at0003]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>?? lokalt kode??::?::Er dette en kreftdiagnose på grunnlag av kliniske funn)</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0004]"/>
+                    <Rule path="/items[at0005]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>SNOMED-CT::373795004::Bekreftet (kreftdiagnose på grunnlag av kliniske funn)</includedValues>
+                            <includedValues>SNOMED-CT::86251006::Tumor med usikker maligniitetspotensial (Neoplasm of uncertain behavior (morphologic abnormality))</includedValues>
+                            <includedValues>SNOMED-CT::127569003::Tumor in situ, morfologi ( In situ neoplasm (morphologic abnormality))</includedValues>
+                            <includedValues>SNOMED-CT::1269006002::Noninvasive premalignant neoplasm (morphologic abnormality)</includedValues>
+                            <includedValues>SNOMED-CT::395100000::Ingen tegn til malign neoplasme/kreft</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0006]"/>
+                    <Rule max="0" path="/items[at0026]"/>
+                    <Rule path="/items[at0022]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>SNOMED-CT::373795004::Bekreftet (kreftdiagnose på grunnlag av kliniske funn)</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0001]"/>
+                    <Rule max="0" path="/items[at0023]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.tnm-pathological.v1" concept_name="TNM-klassifikasjon patologi" max="1" name="pTNM-klassifikasjon patologi" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0001]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule path="/items[at0003.1]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::pTX::pTX</includedValues>
+                            <includedValues>no.onk.tmn::pT0::pT0</includedValues>
+                            <includedValues>no.onk.tmn::pTis::pTis</includedValues>
+                            <includedValues>no.onk.tmn::pTis (DCIS)::pTis (DCIS)</includedValues>
+                            <includedValues>no.onk.tmn::pTis (LCIS)::pTis (LCIS)</includedValues>
+                            <includedValues>no.onk.tmn::pTis (Paget)::pTis (Paget)</includedValues>
+                            <includedValues>no.onk.tmn::pT1::pT1</includedValues>
+                            <includedValues>no.onk.tmn::pT1mic::pT1mic</includedValues>
+                            <includedValues>no.onk.tmn::pT1a::pT1a</includedValues>
+                            <includedValues>no.onk.tmn::pT1b::pT1b</includedValues>
+                            <includedValues>no.onk.tmn::pT1c::pT1c</includedValues>
+                            <includedValues>no.onk.tmn::pT2::pT2</includedValues>
+                            <includedValues>no.onk.tmn::pT3::pT3</includedValues>
+                            <includedValues>no.onk.tmn::pT4::pT4</includedValues>
+                            <includedValues>no.onk.tmn::pT4a::pT4a</includedValues>
+                            <includedValues>no.onk.tmn::pT4b::pT4b</includedValues>
+                            <includedValues>no.onk.tmn::pT4c::pT4c</includedValues>
+                            <includedValues>no.onk.tmn::pT4d::pT4d</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0004.1]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::pNX::pNX</includedValues>
+                            <includedValues>no.onk.tmn::pN0::pN0</includedValues>
+                            <includedValues>no.onk.tmn::pN0(i-)::pN0(i-)</includedValues>
+                            <includedValues>no.onk.tmn::pN0(i+)::pN0(i+)</includedValues>
+                            <includedValues>no.onk.tmn::pN0(mol-)::pN0(mol-)</includedValues>
+                            <includedValues>no.onk.tmn::pN0(mol+)::pN0(mol+)</includedValues>
+                            <includedValues>no.onk.tmn::pN1mi::pN1mi</includedValues>
+                            <includedValues>no.onk.tmn::pN1::pN1</includedValues>
+                            <includedValues>no.onk.tmn::pN1a::pN1a</includedValues>
+                            <includedValues>no.onk.tmn::pN1b::pN1b</includedValues>
+                            <includedValues>no.onk.tmn::pN1c::pN1c</includedValues>
+                            <includedValues>no.onk.tmn::pN2::pN2</includedValues>
+                            <includedValues>no.onk.tmn::pN2a::pN2a</includedValues>
+                            <includedValues>no.onk.tmn::pN2b::pN2b</includedValues>
+                            <includedValues>no.onk.tmn::pN3::pN3</includedValues>
+                            <includedValues>no.onk.tmn::pN3a::pN3a</includedValues>
+                            <includedValues>no.onk.tmn::pN3b::pN3b</includedValues>
+                            <includedValues>no.onk.tmn::pN3c::pN3c</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0005.1]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::pM0::pM0</includedValues>
+                            <includedValues>no.onk.tmn::pM1::pM1</includedValues>
+                            <includedValues>no.onk.tmn::pMX::pMX</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0006]"/>
+                    <Rule max="0" path="/items[at0007]"/>
+                    <Rule max="0" path="/items[at0012]"/>
+                    <Rule max="0" path="/items[at0016]"/>
+                    <Rule max="0" path="/items[at0021]"/>
+                    <Rule path="/items[at0025.1]">
+                        <constraint xsi:type="tem:countConstraint">
+                            <minMagnitude>1</minMagnitude>
+                            <includesMaximum>false</includesMaximum>
+                            <includesMinimum>true</includesMinimum>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0026]"/>
+                    <Rule max="0" path="/items[at0028]"/>
+                    <Rule max="0" path="/items[at0031.1]"/>
+                    <Rule path="/items[at0032]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>UICC-TNM-VERSION::Edition8::UICC TNM Versjon 8</includedValues>
+                            <includedValues>UICC-TNM-VERSION::Edition9::UICC TNM Versjon 9</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0.1]"/>
+                    <Rule max="0" path="/items[at0.2]"/>
+                    <Rule max="0" path="/items[at0.3]"/>
+                    <Rule max="0" name="Fjernmetastase ITC" path="/items[at0.8]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.tnm.v1" concept_name="TNM-klassifikasjon klinisk" max="1" name="cTNM-klassifikasjon klinisk" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0001]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule path="/items[at0003]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::TX::cTX</includedValues>
+                            <includedValues>no.onk.tmn::T0::cT0</includedValues>
+                            <includedValues>no.onk.tmn::Tis::cTis</includedValues>
+                            <includedValues>no.onk.tmn::Tis (DCIS)::cTis (DCIS)</includedValues>
+                            <includedValues>no.onk.tmn::Tis (LCIS)::cTis (LCIS)</includedValues>
+                            <includedValues>no.onk.tmn::Tis (Paget)::cTis (Paget)</includedValues>
+                            <includedValues>no.onk.tmn::T1::cT1</includedValues>
+                            <includedValues>no.onk.tmn::T1mic::cT1mic</includedValues>
+                            <includedValues>no.onk.tmn::T1a::cT1a</includedValues>
+                            <includedValues>no.onk.tmn::T1b::cT1b</includedValues>
+                            <includedValues>no.onk.tmn::T1c::cT1c</includedValues>
+                            <includedValues>no.onk.tmn::T2::cT2</includedValues>
+                            <includedValues>no.onk.tmn::T3::cT3</includedValues>
+                            <includedValues>no.onk.tmn::T4::cT4</includedValues>
+                            <includedValues>no.onk.tmn::T4a::cT4a</includedValues>
+                            <includedValues>no.onk.tmn::T4b::cT4b</includedValues>
+                            <includedValues>no.onk.tmn::T4c::cT4c</includedValues>
+                            <includedValues>no.onk.tmn::T4d::cT4d</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0004]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::NX::cNX</includedValues>
+                            <includedValues>no.onk.tmn::N0::cN0</includedValues>
+                            <includedValues>no.onk.tmn::N1::cN1</includedValues>
+                            <includedValues>no.onk.tmn::N2::cN2</includedValues>
+                            <includedValues>no.onk.tmn::N2a::cN2a</includedValues>
+                            <includedValues>no.onk.tmn::N2b::cN2b</includedValues>
+                            <includedValues>no.onk.tmn::N3::cN3</includedValues>
+                            <includedValues>no.onk.tmn::N3a::cN3a</includedValues>
+                            <includedValues>no.onk.tmn::N3b::cN3b</includedValues>
+                            <includedValues>no.onk.tmn::N3c::cN3c</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0005]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::M0::cM0</includedValues>
+                            <includedValues>no.onk.tmn::M0(i+)::cM0(i+)</includedValues>
+                            <includedValues>no.onk.tmn::M1::cM1</includedValues>
+                            <includedValues>no.onk.tmn::MX::cMX</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0006]"/>
+                    <Rule max="0" path="/items[at0007]"/>
+                    <Rule max="0" path="/items[at0012]"/>
+                    <Rule max="0" path="/items[at0016]"/>
+                    <Rule max="0" path="/items[at0021]"/>
+                    <Rule path="/items[at0025]">
+                        <constraint xsi:type="tem:countConstraint">
+                            <minMagnitude>1</minMagnitude>
+                            <includesMaximum>false</includesMaximum>
+                            <includesMinimum>true</includesMinimum>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0026]"/>
+                    <Rule max="0" path="/items[at0028]"/>
+                    <Rule max="0" path="/items[at0029]"/>
+                    <Rule path="/items[at0031]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tnm.stadium::0::Stadium 0</includedValues>
+                            <includedValues>no.onk.tnm.stadium::l::Stadium I</includedValues>
+                            <includedValues>no.onk.tnm.stadium::ll::Stadium ll</includedValues>
+                            <includedValues>no.onk.tnm.stadium::lll::Stadium lll</includedValues>
+                            <includedValues>no.onk.tnm.stadium::lV::Stadium lV</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0032]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>UICC-TNM-VERSION::Edition8::UICC TNM Versjon 8</includedValues>
+                            <includedValues>UICC-TNM-VERSION::Edition9::UICC TNM Versjon 9</includedValues>
+                        </constraint>
+                    </Rule>
+                </Items>
+            </Item>
+            <Item archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" concept_name="Problem/diagnose" max="1" name="Problem/diagnose (inkl TNM) Venstre" path="/items" xsi:type="tem:EVALUATION">
+                <Rule name="Diagnose" path="/data[at0001]/items[at0002]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::55342001::Neoplastisk sykdom</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0079]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::399506006::Multifokal tumor</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule name="Merknad om diagnosen" path="/data[at0001]/items[at0009]"/>
+                <Rule max="1" name="Beliggenhet" path="/data[at0001]/items[at0012]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::??::Bryst</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule path="/data[at0001]/items[at0078]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::1340012009::Stråleindusert</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0077]"/>
+                <Rule max="0" path="/data[at0001]/items[at0005]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Coded_text</includedTypes>
+                        <includedTypes>Text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0072]"/>
+                <Rule max="0" path="/data[at0001]/items[at0030]"/>
+                <Rule max="0" path="/data[at0001]/items[at0073]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Coded_text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/data[at0001]/items[at0069]"/>
+                <Items archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" max="1" path="/data[at0001]/items[at0039]" xsi:type="tem:CLUSTER">
+                    <Rule path="/items[at0002]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <excludedValues>local::at0004</excludedValues>
+                            <excludedValues>local::at0083</excludedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0064]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0055]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <excludedValues>local::at0056</excludedValues>
+                            <excludedValues>local::at0057</excludedValues>
+                            <excludedValues>local::at0058</excludedValues>
+                            <excludedValues>local::at0059</excludedValues>
+                            <excludedValues>local::at0060</excludedValues>
+                            <excludedValues>local::at0063</excludedValues>
+                        </constraint>
+                    </Rule>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2" path="/data[at0001]/items[at0039]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0004]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0060]"/>
+                    <Rule max="0" path="/items[at0003]"/>
+                    <Rule max="0" path="/items[at0098]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0102]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule name="Residivert" path="/items[at0083]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0089]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0001]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0107]"/>
+                    <Rule max="0" path="/items[at0077]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Text</includedTypes>
+                            <includedTypes>Coded_text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0063]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0073]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Boolean</includedTypes>
+                            <includedTypes>Coded_text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0110]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.problem_diagnosis_dips.v0" max="1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule name="Diagnose ICD-10" path="/items[at0001]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <termQueryId queryName="ICD10" terminologyID="ICD10"/>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule name="Merknad ICD-10" path="/items[at0003]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.oncology_problem_details_dips.v0" max="1" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule name="Tumorutbredelsesmønster" path="/items[at0003]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.tnm.v1" concept_name="TNM-klassifikasjon klinisk" max="1" name="cTNM-klassifikasjon klinisk" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0001]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule path="/items[at0003]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::TX::cTX</includedValues>
+                            <includedValues>no.onk.tmn::T0::cT0</includedValues>
+                            <includedValues>no.onk.tmn::Tis::cTis</includedValues>
+                            <includedValues>no.onk.tmn::Tis (DCIS)::cTis (DCIS)</includedValues>
+                            <includedValues>no.onk.tmn::Tis (LCIS)::cTis (LCIS)</includedValues>
+                            <includedValues>no.onk.tmn::Tis (Paget)::cTis (Paget)</includedValues>
+                            <includedValues>no.onk.tmn::T1::cT1</includedValues>
+                            <includedValues>no.onk.tmn::T1mic::cT1mic</includedValues>
+                            <includedValues>no.onk.tmn::T1a::cT1a</includedValues>
+                            <includedValues>no.onk.tmn::T1b::cT1b</includedValues>
+                            <includedValues>no.onk.tmn::T1c::cT1c</includedValues>
+                            <includedValues>no.onk.tmn::T2::cT2</includedValues>
+                            <includedValues>no.onk.tmn::T3::cT3</includedValues>
+                            <includedValues>no.onk.tmn::T4::cT4</includedValues>
+                            <includedValues>no.onk.tmn::T4a::cT4a</includedValues>
+                            <includedValues>no.onk.tmn::T4b::cT4b</includedValues>
+                            <includedValues>no.onk.tmn::T4c::cT4c</includedValues>
+                            <includedValues>no.onk.tmn::T4d::cT4d</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0004]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::NX::cNX</includedValues>
+                            <includedValues>no.onk.tmn::N0::cN0</includedValues>
+                            <includedValues>no.onk.tmn::N1::cN1</includedValues>
+                            <includedValues>no.onk.tmn::N2::cN2</includedValues>
+                            <includedValues>no.onk.tmn::N2a::cN2a</includedValues>
+                            <includedValues>no.onk.tmn::N2b::cN2b</includedValues>
+                            <includedValues>no.onk.tmn::N3::cN3</includedValues>
+                            <includedValues>no.onk.tmn::N3a::cN3a</includedValues>
+                            <includedValues>no.onk.tmn::N3b::cN3b</includedValues>
+                            <includedValues>no.onk.tmn::N3c::cN3c</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0005]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::M0::cM0</includedValues>
+                            <includedValues>no.onk.tmn::M0(i+)::cM0(i+)</includedValues>
+                            <includedValues>no.onk.tmn::M1::cM1</includedValues>
+                            <includedValues>no.onk.tmn::MX::cMX</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0006]"/>
+                    <Rule max="0" path="/items[at0007]"/>
+                    <Rule max="0" path="/items[at0012]"/>
+                    <Rule max="0" path="/items[at0016]"/>
+                    <Rule max="0" path="/items[at0021]"/>
+                    <Rule path="/items[at0025]">
+                        <constraint xsi:type="tem:countConstraint">
+                            <minMagnitude>1</minMagnitude>
+                            <includesMaximum>false</includesMaximum>
+                            <includesMinimum>true</includesMinimum>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0026]"/>
+                    <Rule max="0" path="/items[at0028]"/>
+                    <Rule max="0" path="/items[at0029]"/>
+                    <Rule path="/items[at0031]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tnm.stadium::0::Stadium 0</includedValues>
+                            <includedValues>no.onk.tnm.stadium::l::Stadium I</includedValues>
+                            <includedValues>no.onk.tnm.stadium::ll::Stadium ll</includedValues>
+                            <includedValues>no.onk.tnm.stadium::lll::Stadium lll</includedValues>
+                            <includedValues>no.onk.tnm.stadium::lV::Stadium lV</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0032]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>UICC-TNM-VERSION::Edition8::UICC TNM Versjon 8</includedValues>
+                            <includedValues>UICC-TNM-VERSION::Edition9::UICC TNM Versjon 9</includedValues>
+                        </constraint>
+                    </Rule>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.tnm-pathological.v1" concept_name="TNM-klassifikasjon patologi" max="1" name="pTNM-klassifikasjon patologi" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0001]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule path="/items[at0003.1]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::pTX::pTX</includedValues>
+                            <includedValues>no.onk.tmn::pT0::pT0</includedValues>
+                            <includedValues>no.onk.tmn::pTis::pTis</includedValues>
+                            <includedValues>no.onk.tmn::pTis (DCIS)::pTis (DCIS)</includedValues>
+                            <includedValues>no.onk.tmn::pTis (LCIS)::pTis (LCIS)</includedValues>
+                            <includedValues>no.onk.tmn::pTis (Paget)::pTis (Paget)</includedValues>
+                            <includedValues>no.onk.tmn::pT1::pT1</includedValues>
+                            <includedValues>no.onk.tmn::pT1mic::pT1mic</includedValues>
+                            <includedValues>no.onk.tmn::pT1a::pT1a</includedValues>
+                            <includedValues>no.onk.tmn::pT1b::pT1b</includedValues>
+                            <includedValues>no.onk.tmn::pT1c::pT1c</includedValues>
+                            <includedValues>no.onk.tmn::pT2::pT2</includedValues>
+                            <includedValues>no.onk.tmn::pT3::pT3</includedValues>
+                            <includedValues>no.onk.tmn::pT4::pT4</includedValues>
+                            <includedValues>no.onk.tmn::pT4a::pT4a</includedValues>
+                            <includedValues>no.onk.tmn::pT4b::pT4b</includedValues>
+                            <includedValues>no.onk.tmn::pT4c::pT4c</includedValues>
+                            <includedValues>no.onk.tmn::pT4d::pT4d</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0004.1]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::pNX::pNX</includedValues>
+                            <includedValues>no.onk.tmn::pN0::pN0</includedValues>
+                            <includedValues>no.onk.tmn::pN0(i-)::pN0(i-)</includedValues>
+                            <includedValues>no.onk.tmn::pN0(i+)::pN0(i+)</includedValues>
+                            <includedValues>no.onk.tmn::pN0(mol-)::pN0(mol-)</includedValues>
+                            <includedValues>no.onk.tmn::pN0(mol+)::pN0(mol+)</includedValues>
+                            <includedValues>no.onk.tmn::pN1mi::pN1mi</includedValues>
+                            <includedValues>no.onk.tmn::pN1::pN1</includedValues>
+                            <includedValues>no.onk.tmn::pN1a::pN1a</includedValues>
+                            <includedValues>no.onk.tmn::pN1b::pN1b</includedValues>
+                            <includedValues>no.onk.tmn::pN1c::pN1c</includedValues>
+                            <includedValues>no.onk.tmn::pN2::pN2</includedValues>
+                            <includedValues>no.onk.tmn::pN2a::pN2a</includedValues>
+                            <includedValues>no.onk.tmn::pN2b::pN2b</includedValues>
+                            <includedValues>no.onk.tmn::pN3::pN3</includedValues>
+                            <includedValues>no.onk.tmn::pN3a::pN3a</includedValues>
+                            <includedValues>no.onk.tmn::pN3b::pN3b</includedValues>
+                            <includedValues>no.onk.tmn::pN3c::pN3c</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule path="/items[at0005.1]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>no.onk.tmn::pM0::pM0</includedValues>
+                            <includedValues>no.onk.tmn::pM1::pM1</includedValues>
+                            <includedValues>no.onk.tmn::pMX::pMX</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0006]"/>
+                    <Rule max="0" path="/items[at0007]"/>
+                    <Rule max="0" path="/items[at0012]"/>
+                    <Rule max="0" path="/items[at0016]"/>
+                    <Rule max="0" path="/items[at0021]"/>
+                    <Rule path="/items[at0025.1]">
+                        <constraint xsi:type="tem:countConstraint">
+                            <minMagnitude>1</minMagnitude>
+                            <includesMaximum>false</includesMaximum>
+                            <includesMinimum>true</includesMinimum>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0026]"/>
+                    <Rule max="0" path="/items[at0028]"/>
+                    <Rule max="0" path="/items[at0031.1]"/>
+                    <Rule path="/items[at0032]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>UICC-TNM-VERSION::Edition8::UICC TNM Versjon 8</includedValues>
+                            <includedValues>UICC-TNM-VERSION::Edition9::UICC TNM Versjon 9</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0.1]"/>
+                    <Rule max="0" path="/items[at0.2]"/>
+                    <Rule max="0" path="/items[at0.3]"/>
+                    <Rule max="0" name="Fjernmetastase ITC" path="/items[at0.8]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.clinical_evidence.v1" concept_name="Klinisk grunnlag" max="0" name="Klinisk sikker kreft ved utredningstidspunktet" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule name="Klinisk sikker kreft ved utredningstidspunktet?" path="/items[at0003]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>?? lokalt kode??::?::Er dette en kreftdiagnose på grunnlag av kliniske funn)</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0004]"/>
+                    <Rule path="/items[at0005]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>SNOMED-CT::373795004::Bekreftet (kreftdiagnose på grunnlag av kliniske funn)</includedValues>
+                            <includedValues>SNOMED-CT::86251006::Tumor med usikker maligniitetspotensial (Neoplasm of uncertain behavior (morphologic abnormality))</includedValues>
+                            <includedValues>SNOMED-CT::127569003::Tumor in situ, morfologi ( In situ neoplasm (morphologic abnormality))</includedValues>
+                            <includedValues>SNOMED-CT::1269006002::Noninvasive premalignant neoplasm (morphologic abnormality)</includedValues>
+                            <includedValues>SNOMED-CT::395100000::Ingen tegn til malign neoplasme/kreft</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0006]"/>
+                    <Rule max="0" path="/items[at0026]"/>
+                    <Rule path="/items[at0022]">
+                        <constraint xsi:type="tem:textConstraint">
+                            <includedValues>SNOMED-CT::373795004::Bekreftet (kreftdiagnose på grunnlag av kliniske funn)</includedValues>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0001]"/>
+                    <Rule max="0" path="/items[at0023]"/>
+                </Items>
+                <Items archetype_id="openEHR-EHR-CLUSTER.symptom_sign.v2" concept_name="Symptom/Sykdomstegn" name="Tumorspesifikke symptomer/sykdomstegn" path="/data[at0001]/items[at0043]" xsi:type="tem:CLUSTER">
+                    <Rule max="0" path="/items[at0151]"/>
+                    <Rule max="0" path="/items[at0002]"/>
+                    <Rule max="0" path="/items[at0175]"/>
+                    <Rule max="0" path="/items[at0186]"/>
+                    <Rule max="0" path="/items[at0152]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Date_Time</includedTypes>
+                            <includedTypes>Interval</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0164]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Text</includedTypes>
+                            <includedTypes>Duration</includedTypes>
+                            <includedTypes>Interval</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0200]"/>
+                    <Rule max="0" path="/items[at0028]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Duration</includedTypes>
+                            <includedTypes>Interval</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0021]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0189]"/>
+                    <Rule max="0" path="/items[at0180]">
+                        <constraint xsi:type="tem:multipleConstraint">
+                            <includedTypes>Coded_text</includedTypes>
+                            <includedTypes>Text</includedTypes>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0003]"/>
+                    <Rule max="0" path="/items[at0018]"/>
+                    <Rule max="0" path="/items[at0018]/items[at0019]"/>
+                    <Rule max="0" path="/items[at0018]/items[at0017]"/>
+                    <Rule max="0" path="/items[at0018]/items[at0056]"/>
+                    <Rule max="0" path="/items[at0165]"/>
+                    <Rule max="0" path="/items[at0165]/items[at0170]"/>
+                    <Rule max="0" path="/items[at0165]/items[at0171]"/>
+                    <Rule max="0" path="/items[at0165]/items[at0185]"/>
+                    <Rule max="0" path="/items[at0190]"/>
+                    <Rule max="0" path="/items[at0190]/items[at0193]"/>
+                    <Rule max="0" path="/items[at0190]/items[at0195]"/>
+                    <Rule max="0" path="/items[at0190]/items[at0196]"/>
+                    <Rule max="0" path="/items[at0155]"/>
+                    <Rule max="0" path="/items[at0037]"/>
+                    <Rule max="0" path="/items[at0161]"/>
+                    <Rule max="0" path="/items[at0057]"/>
+                    <Rule max="0" path="/items[at0031]">
+                        <constraint xsi:type="tem:countConstraint">
+                            <minMagnitude>0</minMagnitude>
+                            <includesMaximum>false</includesMaximum>
+                            <includesMinimum>true</includesMinimum>
+                        </constraint>
+                    </Rule>
+                    <Rule max="0" path="/items[at0163]"/>
+                </Items>
+            </Item>
+        </Item>
+    </definition>
+    <integrity_checks archetype_id="openEHR-EHR-SECTION.adhoc.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">9D358EB1048EA1401802C3E1FDFB9A29</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">808AFCC062571B42A5906F63A364C731</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">50FC8A4E53830E22AF210F49492476F8</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.problem_qualifier.v2" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">D0FD295F81B2BD1EC60C84C986331F15</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.problem_diagnosis_dips.v0" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">C51E8F325AEAE52E279CF818D1151277</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.oncology_problem_details_dips.v0" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">31B4B751779BE5FDE5D9C5F92BACD23B</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.symptom_sign.v2" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">ACC270A416E5CC83F434D45833C039EB</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.clinical_evidence.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">09B7BA1910813627AA96976C38DA73FF</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.tnm-pathological.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">B918A2E58601EBD86A1F7FE5718BAEFF</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.tnm.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">F40A80B8BE6724E2E1110D6227A132A8</digest>
+    </integrity_checks>
+</template>
